@@ -105,8 +105,7 @@ namespace HunterVsDino.Enemies
             Died?.Invoke(this);
             // Allies that fall don't give XP/DNA: they were already "won".
             if (!IsAlly) EnemyRegistry.RaiseDied(this);
-            // Etapa 4 (performance): return to a pool instead of destroying.
-            Destroy(gameObject);
+            HunterVsDino.Core.Pooling.Despawn(this);
         }
 
         /// <summary>
@@ -193,8 +192,7 @@ namespace HunterVsDino.Enemies
         private void Dismiss()
         {
             AllyRegistry.Unregister(this);
-            // Etapa 4 (performance): return to a pool instead of destroying.
-            Destroy(gameObject);
+            HunterVsDino.Core.Pooling.Despawn(this);
         }
 
         // ---------- Hooks for behaviours ----------

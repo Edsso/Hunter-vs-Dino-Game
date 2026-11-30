@@ -45,7 +45,7 @@ namespace HunterVsDino.Combat
             for (int i = 0; i < count; i++)
             {
                 Vector2 dir = Quaternion.Euler(0f, 0f, start + step * i) * direction;
-                var projectile = Instantiate(projectilePrefab);
+                var projectile = HunterVsDino.Core.Pooling.Spawn(projectilePrefab, origin, Quaternion.identity);
                 projectile.Launch(data, shot, origin, dir);
             }
         }

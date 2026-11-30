@@ -409,6 +409,7 @@ GameObject:
   - component: {fileID: 116572890}
   - component: {fileID: 116572891}
   - component: {fileID: 116572892}
+  - component: {fileID: 116572893}
   m_Layer: 0
   m_Name: Run
   m_TagString: Untagged
@@ -537,6 +538,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.MetaProgression
   shop: {fileID: 11400000, guid: b78d019a8941e8041a2e0615c824e6a1, type: 2}
+--- !u!114 &116572893
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116572884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 936203728676b9d44881074781ca1463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Core.PerfProbe
+  window: 2
+  showOnScreen: 0
 --- !u!1 &171737322
 GameObject:
   m_ObjectHideFlags: 0
@@ -1438,6 +1453,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 349121187}
+  - component: {fileID: 349121188}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -1470,6 +1486,30 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &349121188
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 349121186}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_UseReflectionProbes: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1001 &369990639
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7264,6 +7304,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.XPDropper
   gemPrefab: {fileID: 4536734463064608874, guid: 8dea724d1e6bd3f439fb9948f013fd41, type: 3}
+  maxGems: 300
 --- !u!4 &1870542601
 Transform:
   m_ObjectHideFlags: 0

@@ -19,7 +19,9 @@ namespace HunterVsDino.UI
             if (target == null && PlayerRegistry.All.Count > 0)
                 Bind(PlayerRegistry.All[0].Experience);
 
+            if (Mathf.Abs(shown - wanted) < 0.0005f) return; // settled: don't dirty the canvas every frame
             shown = Mathf.Lerp(shown, wanted, 1f - Mathf.Exp(-smoothing * Time.unscaledDeltaTime));
+            if (Mathf.Abs(shown - wanted) < 0.0005f) shown = wanted;
             if (fill != null) fill.localScale = new Vector3(shown, 1f, 1f);
         }
 

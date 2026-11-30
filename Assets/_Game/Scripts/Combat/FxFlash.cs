@@ -1,10 +1,11 @@
+using HunterVsDino.Core;
 using UnityEngine;
 
 namespace HunterVsDino.Combat
 {
     /// <summary>
-    /// Placeholder hit effect: a sprite that grows a little and fades out, then removes itself.
-    /// Used for slashes and explosions until there are real particles (Etapa 3).
+    /// Pixel hit effect: a sprite that grows a little and fades out, then goes back to the pool.
+    /// Used for slashes and explosions.
     /// </summary>
     public class FxFlash : MonoBehaviour
     {
@@ -18,17 +19,18 @@ namespace HunterVsDino.Combat
 
         public static FxFlash Spawn(FxFlash prefab, Vector2 position, float radius, float angleDeg, Color color)
         {
-            var fx = Instantiate(prefab, position, Quaternion.Euler(0f, 0f, angleDeg));
-            fx.transform.localScale = Vector3.one * radius * 2f; // sprites are 1 unit wide
-            fx.spriteRenderer.color = color;
+            var fx = Pooling.Spawn(prefab, position, Quaternion.Euler(0f, 0f, angleDeg));
+            fx.Play(radius, color);
             return fx;
         }
 
-        private void Start()
+        private void Play(float radius, Color color)
         {
+            baseScale = Vector3.one * radius * 2f; // sprites are 1 unit wide
+            baseColor = color;
+            transform.localScale = baseScale;
+            spriteRenderer.color = color;
             startTime = Time.time;
-            baseScale = transform.localScale;
-            baseColor = spriteRenderer.color;
         }
 
         private void Update()
@@ -38,7 +40,7 @@ namespace HunterVsDino.Combat
             var c = baseColor;
             c.a = baseColor.a * (1f - t);
             spriteRenderer.color = c;
-            if (t >= 1f) Destroy(gameObject);
+            if (t >= 1f) Pooling.Despawn(this);
         }
     }
 }

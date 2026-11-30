@@ -29,8 +29,8 @@ namespace HunterVsDino.Progression
             target = null;
         }
 
-        private void OnEnable() => active.Add(this);
-        private void OnDisable() => active.Remove(this);
+        protected virtual void OnEnable() => active.Add(this);
+        protected virtual void OnDisable() => active.Remove(this);
 
         public void Attract(PlayerPickupCollector collector)
         {
@@ -55,8 +55,7 @@ namespace HunterVsDino.Progression
             if ((transform.position - to).sqrMagnitude <= collectDistance * collectDistance)
             {
                 OnCollected(target);
-                // Etapa 4 (performance): return to a pool instead of destroying.
-                Destroy(gameObject);
+                HunterVsDino.Core.Pooling.Despawn(this);
             }
         }
 

@@ -20,7 +20,7 @@ namespace HunterVsDino.Progression
             if (dnaPrefab == null || data == null || data.dnaAmount <= 0) return;
             if (Random.value > data.dnaChance) return;
 
-            var dna = Instantiate(dnaPrefab, transform);
+            var dna = HunterVsDino.Core.Pooling.Spawn(dnaPrefab, enemy.transform.position, Quaternion.identity, transform);
             // Slight offset so it doesn't sit exactly under the XP gem.
             dna.Init(data, data.dnaAmount, (Vector2)enemy.transform.position + Random.insideUnitCircle * 0.3f);
         }

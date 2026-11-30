@@ -36,7 +36,7 @@ namespace HunterVsDino.Combat
                 var target = inRange[Random.Range(0, inRange.Count)];
                 // Small scatter so several grenades don't land on the exact same spot.
                 Vector2 landing = (Vector2)target.transform.position + (i == 0 ? Vector2.zero : Random.insideUnitCircle * Area);
-                var bomb = Instantiate(explosivePrefab, origin, Quaternion.identity);
+                var bomb = HunterVsDino.Core.Pooling.Spawn(explosivePrefab, origin, Quaternion.identity);
                 bomb.Launch(origin, landing, flightTime, Damage, Area, data, blastFx);
             }
 

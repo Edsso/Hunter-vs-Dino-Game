@@ -51,7 +51,7 @@ namespace HunterVsDino.Combat
 
             foreach (var t in picked)
             {
-                var bola = Instantiate(bolaPrefab, origin, Quaternion.identity);
+                var bola = HunterVsDino.Core.Pooling.Spawn(bolaPrefab, origin, Quaternion.identity);
                 bola.Launch(this, t, ProjectileSpeed, data);
             }
             PlayFireSound();

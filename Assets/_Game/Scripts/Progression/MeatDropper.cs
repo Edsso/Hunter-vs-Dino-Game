@@ -19,7 +19,7 @@ namespace HunterVsDino.Progression
             if (meatPrefab == null || enemy.Data == null) return;
             float chance = enemy.Data.size >= bigDinoSize ? dropChance * 5f : dropChance;
             if (Random.value > chance) return;
-            var meat = Instantiate(meatPrefab, transform);
+            var meat = HunterVsDino.Core.Pooling.Spawn(meatPrefab, enemy.transform.position, Quaternion.identity, transform);
             meat.Init((Vector2)enemy.transform.position + Random.insideUnitCircle * 0.3f);
         }
     }

@@ -28,18 +28,18 @@ namespace HunterVsDino.Combat
         {
             if (data == null || trapPrefab == null || Time.time < nextDropTime) return;
 
-            active.RemoveAll(t => t == null);
+            active.RemoveAll(t => t == null || !t.isActiveAndEnabled); // used-up traps went back to the pool
             int count = ProjectileCount;
             for (int i = 0; i < count; i++)
             {
                 if (active.Count >= maxActiveTraps)
                 {
-                    if (active[0] != null) Destroy(active[0].gameObject);
+                    if (active[0] != null && active[0].isActiveAndEnabled) HunterVsDino.Core.Pooling.Despawn(active[0]);
                     active.RemoveAt(0);
                 }
 
                 Vector2 pos = Origin + Random.insideUnitCircle.normalized * Random.Range(0.5f, dropRadius);
-                var trap = Instantiate(trapPrefab, pos, Quaternion.identity);
+                var trap = HunterVsDino.Core.Pooling.Spawn(trapPrefab, pos, Quaternion.identity);
                 trap.Arm(data, Damage, Area, EffectDuration, Pierce + 1, data.projectileLifetime);
                 active.Add(trap);
             }
@@ -50,7 +50,7 @@ namespace HunterVsDino.Combat
 
         private void OnDestroy()
         {
-            foreach (var t in active) if (t != null) Destroy(t.gameObject);
+            foreach (var t in active) if (t != null && t.isActiveAndEnabled) HunterVsDino.Core.Pooling.Despawn(t);
         }
     }
 }

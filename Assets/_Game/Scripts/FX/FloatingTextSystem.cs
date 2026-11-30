@@ -29,6 +29,14 @@ namespace HunterVsDino.FX
         }
 
         private static FloatingTextSystem instance;
+
+        // Damage numbers repeat a lot: cache their strings instead of allocating one per hit.
+        private static readonly string[] numberCache = new string[1000];
+        private static string NumberText(int n)
+        {
+            if (n < 0 || n >= numberCache.Length) return n.ToString();
+            return numberCache[n] ??= n.ToString();
+        }
         private readonly List<Entry> active = new();
         private readonly Stack<TMPro.TextMeshPro> pool = new();
 
@@ -49,7 +57,7 @@ namespace HunterVsDino.FX
             if (!GameSettings.DamageNumbers) return;
             bool big = amount >= bigHit;
             Vector3 pos = enemy.transform.position + new Vector3(Random.Range(-0.2f, 0.2f), 0.3f + enemy.Data.size * 0.3f, 0f);
-            Spawn(pos, Mathf.CeilToInt(amount).ToString(), big ? Palette.Gold : Palette.Text, big ? 1.4f : 1f);
+            Spawn(pos, NumberText(Mathf.CeilToInt(amount)), big ? Palette.Gold : Palette.Text, big ? 1.4f : 1f);
         }
 
         /// <summary>Show a floating text in the world (no-op if the system isn't in the scene).</summary>

@@ -35,7 +35,7 @@ namespace HunterVsDino.Combat
 
         private void Update()
         {
-            if (Time.time >= expireTime) { Destroy(gameObject); return; }
+            if (Time.time >= expireTime) { HunterVsDino.Core.Pooling.Despawn(this); return; }
             transform.Rotate(0f, 0f, 900f * Time.deltaTime);
 
             bool targetValid = target != null && !target.Health.IsDead && !target.IsAlly;
@@ -46,8 +46,7 @@ namespace HunterVsDino.Combat
                 if (to.magnitude <= hitDistance)
                 {
                     if (weapon != null) weapon.OnBolaHit(target);
-                    // Etapa 4 (performance): return to a pool instead of destroying.
-                    Destroy(gameObject);
+                    HunterVsDino.Core.Pooling.Despawn(this);
                     return;
                 }
                 direction = to.normalized;

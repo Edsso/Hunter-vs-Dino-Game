@@ -60,8 +60,7 @@ namespace HunterVsDino.Combat
 
         private void Despawn()
         {
-            // Etapa 4 (performance): return to a pool instead of destroying.
-            Destroy(gameObject);
+            HunterVsDino.Core.Pooling.Despawn(this);
         }
     }
 }

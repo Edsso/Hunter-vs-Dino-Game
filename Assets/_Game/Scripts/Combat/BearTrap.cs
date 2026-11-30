@@ -29,6 +29,7 @@ namespace HunterVsDino.Combat
             charges = Mathf.Max(1, maxCatches);
             expireTime = Time.time + lifetime;
             caught.Clear();
+            nextCheck = 0f;
 
             transform.localScale = Vector3.one * radius * 2f;
             if (spriteRenderer != null)
@@ -40,7 +41,7 @@ namespace HunterVsDino.Combat
 
         private void Update()
         {
-            if (Time.time >= expireTime) { Destroy(gameObject); return; }
+            if (Time.time >= expireTime) { HunterVsDino.Core.Pooling.Despawn(this); return; }
             if (Time.time < nextCheck) return;
             nextCheck = Time.time + checkInterval;
 

@@ -10,12 +10,14 @@ namespace HunterVsDino.UI
         [SerializeField] private TMPro.TMP_Text label;
 
         private int lastCount = -1, lastMax = -1;
+        private Player cachedPlayer;
+        private PlayerStats stats;
 
         private void Update()
         {
             if (PlayerRegistry.All.Count == 0) { Show(0, 0); return; }
             var player = PlayerRegistry.All[0];
-            var stats = player.GetComponent<PlayerStats>();
+            if (cachedPlayer != player) { cachedPlayer = player; stats = player.GetComponent<PlayerStats>(); }
             Show(AllyRegistry.CountFor(player), stats != null ? stats.MaxAllies : 0);
         }
 
