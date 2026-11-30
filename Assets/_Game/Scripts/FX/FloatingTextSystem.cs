@@ -46,6 +46,7 @@ namespace HunterVsDino.FX
 
         private void OnEnemyDamaged(EnemyController enemy, float amount)
         {
+            if (!GameSettings.DamageNumbers) return;
             bool big = amount >= bigHit;
             Vector3 pos = enemy.transform.position + new Vector3(Random.Range(-0.2f, 0.2f), 0.3f + enemy.Data.size * 0.3f, 0f);
             Spawn(pos, Mathf.CeilToInt(amount).ToString(), big ? Palette.Gold : Palette.Text, big ? 1.4f : 1f);

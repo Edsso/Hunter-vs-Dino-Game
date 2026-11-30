@@ -21,6 +21,18 @@ namespace HunterVsDino.Audio
         private AudioSource musicA, musicB;
         private MusicId currentMusic;
         private float musicTargetVolume;
+        private float duck = 1f;
+        private const float DuckAmount = 0.5f; // about -6 dB while paused
+
+        private float MusicLevel => musicTargetVolume * AudioVolume.EffectiveMusic * duck;
+
+        /// <summary>Turn the music down (pause menu) or back up.</summary>
+        public static void SetMusicDuck(bool on)
+        {
+            if (instance == null) return;
+            instance.duck = on ? DuckAmount : 1f;
+            instance.OnVolumeChanged();
+        }
         private int next;
 
         public static AudioManager Instance => instance;
@@ -111,7 +123,7 @@ namespace HunterVsDino.Audio
                 musicA.volume = 0f;
                 musicA.Play();
                 musicTargetVolume = e.volume;
-                StartCoroutine(Fade(musicA, 0f, e.volume * AudioVolume.EffectiveMusic, stopAtEnd: false));
+                StartCoroutine(Fade(musicA, 0f, MusicLevel, stopAtEnd: false));
             }
         }
 
@@ -128,7 +140,7 @@ namespace HunterVsDino.Audio
 
         private void OnVolumeChanged()
         {
-            if (musicA != null && musicA.isPlaying) musicA.volume = musicTargetVolume * AudioVolume.EffectiveMusic;
+            if (musicA != null && musicA.isPlaying) musicA.volume = MusicLevel;
         }
 
         public MusicId CurrentMusic => currentMusic;

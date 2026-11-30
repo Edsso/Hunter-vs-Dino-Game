@@ -10,7 +10,8 @@ namespace HunterVsDino.Core
         Playing,
         LevelUp,
         GameOver,
-        Victory
+        Victory,
+        Paused
     }
 
     /// <summary>
@@ -51,6 +52,7 @@ namespace HunterVsDino.Core
         private void Start()
         {
             SetState(RunState.Playing);
+            SceneFader.FadeIn();
         }
 
         private void OnHitStop(float seconds)
@@ -98,11 +100,23 @@ namespace HunterVsDino.Core
             SetState(RunState.Victory);
         }
 
-        public void Restart()
+        /// <summary>Pause menu (only from normal play).</summary>
+        public bool Pause()
         {
-            Time.timeScale = 1f;
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+            if (State != RunState.Playing) return false;
+            SetState(RunState.Paused);
+            return true;
         }
+
+        public void Resume()
+        {
+            if (State == RunState.Paused) SetState(RunState.Playing);
+        }
+
+        /// <summary>Fresh run: reload the game scene (no leftover state), with a fade.</summary>
+        public void Restart() => SceneFader.Load(SceneManager.GetActiveScene().name);
+
+        public void QuitToMenu() => SceneFader.Load(SceneFader.MenuScene);
 
         private void SetState(RunState state)
         {

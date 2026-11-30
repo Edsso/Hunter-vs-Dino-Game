@@ -42,7 +42,11 @@ namespace HunterVsDino.CameraRig
         private void OnEnable() => Feel.ShakeRequested += AddTrauma;
         private void OnDisable() => Feel.ShakeRequested -= AddTrauma;
 
-        public void AddTrauma(float amount) => trauma = Mathf.Clamp01(trauma + amount);
+        public void AddTrauma(float amount)
+        {
+            if (!GameSettings.ScreenShake) return; // accessibility option
+            trauma = Mathf.Clamp01(trauma + amount);
+        }
 
         private void LateUpdate()
         {
