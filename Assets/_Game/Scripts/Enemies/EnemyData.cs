@@ -18,6 +18,8 @@ namespace HunterVsDino.Enemies
 
         [Header("Look (placeholder until final art)")]
         public Sprite sprite;
+        [Tooltip("Walk cycle frames (frame 0 = sprite). Empty = no animation.")]
+        public Sprite[] walkFrames;
         public Color color = Color.green;
         [Min(0.1f)] public float size = 1f;
 

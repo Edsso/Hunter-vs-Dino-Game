@@ -40,15 +40,31 @@ namespace HunterVsDino.Core
 
         private float playSpeed = 1f;
         private bool sawPlayers;
+        private float hitStopUntil;
+
+        [Tooltip("Game speed during a hit-stop (fraction of normal).")]
+        [SerializeField, Range(0f, 1f)] private float hitStopSpeed = 0.05f;
+
+        private void OnEnable() => Feel.HitStopRequested += OnHitStop;
+        private void OnDisable() => Feel.HitStopRequested -= OnHitStop;
 
         private void Start()
         {
             SetState(RunState.Playing);
         }
 
+        private void OnHitStop(float seconds)
+        {
+            if (State != RunState.Playing) return;
+            hitStopUntil = Mathf.Max(hitStopUntil, Time.unscaledTime + seconds);
+        }
+
         private void Update()
         {
             if (State != RunState.Playing) return;
+
+            // Hit-stop: near-freeze for a few real-time milliseconds, then back to play speed.
+            Time.timeScale = Time.unscaledTime < hitStopUntil ? playSpeed * hitStopSpeed : playSpeed;
 
             int alive = PlayerRegistry.All.Count;
             if (alive > 0) sawPlayers = true;

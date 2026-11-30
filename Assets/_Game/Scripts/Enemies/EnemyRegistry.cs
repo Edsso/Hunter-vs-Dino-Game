@@ -16,6 +16,11 @@ namespace HunterVsDino.Enemies
 
         internal static void RaiseDied(EnemyController enemy) => EnemyDied?.Invoke(enemy);
 
+        /// <summary>A wild enemy took damage (damage numbers, hit effects listen here).</summary>
+        public static event System.Action<EnemyController, float> EnemyDamaged;
+
+        internal static void RaiseDamaged(EnemyController enemy, float amount) => EnemyDamaged?.Invoke(enemy, amount);
+
         public static void Register(EnemyController enemy)
         {
             if (!enemies.Contains(enemy)) enemies.Add(enemy);
@@ -45,6 +50,7 @@ namespace HunterVsDino.Enemies
         {
             enemies.Clear();
             EnemyDied = null;
+            EnemyDamaged = null;
         }
     }
 }

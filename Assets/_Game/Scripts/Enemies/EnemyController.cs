@@ -28,6 +28,15 @@ namespace HunterVsDino.Enemies
         [Tooltip("Allies look for enemies within this distance.")]
         [SerializeField] private float allySearchRadius = 12f;
 
+        [Header("Feel")]
+        [Tooltip("Push away from the hunter on each hit, divided by sqrt(mass): raptors fly, bosses barely move.")]
+        [SerializeField] private float knockbackStrength = 2.5f;
+        [SerializeField] private float knockbackDecay = 18f;
+        [SerializeField] private float maxKnockback = 6f;
+        [SerializeField] private HunterVsDino.FX.SpriteAnimator animator;
+
+        private Vector2 knockback;
+
         private Rigidbody2D body;
         private float rootedUntil;
         private bool hasVelocityOverride;
@@ -63,13 +72,32 @@ namespace HunterVsDino.Enemies
             body = GetComponent<Rigidbody2D>();
             Health = GetComponent<Health>();
             Health.Died += OnDied;
+            Health.Damaged += OnDamaged;
             originalLayer = gameObject.layer;
             if (data != null) ApplyData();
         }
 
         private void OnDestroy()
         {
-            if (Health != null) Health.Died -= OnDied;
+            if (Health != null)
+            {
+                Health.Died -= OnDied;
+                Health.Damaged -= OnDamaged;
+            }
+        }
+
+        private void OnDamaged(float amount)
+        {
+            if (!IsAlly) EnemyRegistry.RaiseDamaged(this, amount);
+
+            // Knockback away from the nearest hunter (allies get pushed away from... nobody: skip).
+            if (IsAlly || knockbackStrength <= 0f) return;
+            Player p = PlayerRegistry.GetNearest(body.position);
+            if (p == null) return;
+            Vector2 away = body.position - (Vector2)p.transform.position;
+            if (away.sqrMagnitude < 0.0001f) return;
+            knockback += away.normalized * (knockbackStrength / Mathf.Sqrt(Mathf.Max(0.1f, body.mass)));
+            knockback = Vector2.ClampMagnitude(knockback, maxKnockback);
         }
 
         private void OnDied()
@@ -92,6 +120,7 @@ namespace HunterVsDino.Enemies
             rootedUntil = 0f;
             hasVelocityOverride = false;
             actionOwner = null;
+            knockback = Vector2.zero;
             transform.position = position;
             body.position = position;
             body.linearVelocity = Vector2.zero;
@@ -110,6 +139,13 @@ namespace HunterVsDino.Enemies
             {
                 if (data.sprite != null) spriteRenderer.sprite = data.sprite;
                 spriteRenderer.color = data.color;
+            }
+            if (animator != null)
+            {
+                bool hasCycle = data.walkFrames != null && data.walkFrames.Length > 1;
+                animator.SetFrames(hasCycle ? data.walkFrames : null);
+                // Flyers flap all the time.
+                animator.SetAlwaysAnimate(gameObject.layer == LayerMask.NameToLayer("EnemyFlying"));
             }
         }
 
@@ -241,15 +277,19 @@ namespace HunterVsDino.Enemies
 
         private void FixedUpdate()
         {
+            knockback = Vector2.MoveTowards(knockback, Vector2.zero, knockbackDecay * Time.fixedDeltaTime);
+
             if (IsRooted || data == null)
             {
                 body.linearVelocity = Vector2.zero;
+                if (animator != null) animator.Speed = 0f;
                 return;
             }
 
             if (hasVelocityOverride)
             {
-                body.linearVelocity = velocityOverride;
+                body.linearVelocity = velocityOverride + knockback;
+                if (animator != null) animator.Speed = velocityOverride.magnitude;
                 return;
             }
 
@@ -267,7 +307,8 @@ namespace HunterVsDino.Enemies
                 }
             }
 
-            body.linearVelocity = dir * speed;
+            body.linearVelocity = dir * speed + knockback;
+            if (animator != null) animator.Speed = dir == Vector2.zero ? 0f : speed;
 
             // Placeholder sprites flip to face where they go (works for any sprite, including final art).
             if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.01f)

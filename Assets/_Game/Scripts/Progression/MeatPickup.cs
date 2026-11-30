@@ -11,7 +11,11 @@ namespace HunterVsDino.Progression
 
         protected override void OnCollected(PlayerPickupCollector collector)
         {
-            if (collector.Owner != null) collector.Owner.Health.Heal(heal);
+            if (collector.Owner == null) return;
+            collector.Owner.Health.Heal(heal);
+            HunterVsDino.FX.FloatingTextSystem.Show(collector.transform.position + Vector3.up * 0.8f,
+                $"+{heal:0}", HunterVsDino.Core.Palette.Ally, 1.2f);
+            if (collector.Owner.Motor.Animator != null) collector.Owner.Motor.Animator.Pop(0.2f);
         }
     }
 }

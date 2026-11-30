@@ -10,11 +10,17 @@ namespace HunterVsDino.UI
         [SerializeField] private PlayerExperience target;
         [SerializeField] private RectTransform fill;
         [SerializeField] private TMPro.TMP_Text levelLabel;
+        [SerializeField] private float smoothing = 10f;
+
+        private float shown, wanted;
 
         private void Update()
         {
             if (target == null && PlayerRegistry.All.Count > 0)
                 Bind(PlayerRegistry.All[0].Experience);
+
+            shown = Mathf.Lerp(shown, wanted, 1f - Mathf.Exp(-smoothing * Time.unscaledDeltaTime));
+            if (fill != null) fill.localScale = new Vector3(shown, 1f, 1f);
         }
 
         public void Bind(PlayerExperience experience)
@@ -35,7 +41,7 @@ namespace HunterVsDino.UI
 
         private void Refresh(PlayerExperience xp)
         {
-            if (fill != null) fill.localScale = new Vector3(Mathf.Clamp01(xp.Normalized), 1f, 1f);
+            wanted = Mathf.Clamp01(xp.Normalized);
             if (levelLabel != null) levelLabel.text = $"Nv {xp.Level}";
         }
     }

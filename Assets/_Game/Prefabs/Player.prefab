@@ -288,6 +288,7 @@ GameObject:
   m_Component:
   - component: {fileID: 411571496246116689}
   - component: {fileID: 1055372521147454306}
+  - component: {fileID: 3361334179837900818}
   m_Layer: 6
   m_Name: Visual
   m_TagString: Untagged
@@ -370,3 +371,23 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &3361334179837900818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3930293985363808592}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7d22c7c3f539684d857a2358702694b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.FX.SpriteAnimator
+  spriteRenderer: {fileID: 1055372521147454306}
+  frames:
+  - {fileID: 21300000, guid: 8fe561a16c84f274d8a71166f9da659a, type: 3}
+  - {fileID: 21300000, guid: d60ce026cb7ab5e4a96bec99b226ac96, type: 3}
+  framesPerSecond: 8
+  referenceSpeed: 5
+  alwaysAnimate: 0
+  idleBobHeight: 0.02

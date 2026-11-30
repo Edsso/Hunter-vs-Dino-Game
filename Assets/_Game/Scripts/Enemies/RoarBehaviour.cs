@@ -59,6 +59,7 @@ namespace HunterVsDino.Enemies
             if (Time.time < roarAt) return;
 
             Roar();
+            HunterVsDino.Core.Feel.Shake(0.6f);
             if (visual != null) visual.localScale = Vector3.one;
             roaring = false;
             nextRoar = Time.time + interval;

@@ -22,6 +22,10 @@ namespace HunterVsDino.UI
         [Tooltip("Ignore input for a moment so a held attack/submit key doesn't pick by accident.")]
         [SerializeField] private float inputDelay = 0.35f;
 
+        [Header("Milestone moment")]
+        [Tooltip("Full-screen flash in the XP accent color.")]
+        [SerializeField] private UnityEngine.UI.Image flash;
+
         private Player player;
         private List<UpgradeChoice> choices = new();
         /// <summary>Cards currently on screen (empty when closed).</summary>
@@ -98,6 +102,32 @@ namespace HunterVsDino.UI
             root.SetActive(true);
             acceptInputAt = Time.unscaledTime + inputDelay;
             SetCardsInteractable(false);
+            StartCoroutine(PlayMoment());
+        }
+
+        /// <summary>Flash → banner pops in (OutBack) → cards pop in one after another. All unscaled.</summary>
+        private System.Collections.IEnumerator PlayMoment()
+        {
+            if (flash != null)
+            {
+                flash.raycastTarget = false;
+                StartCoroutine(Ease.Tween(0.12f, t => flash.color = Palette.AccentXP.WithAlpha(0.6f * (1f - t)), Ease.OutCubic));
+            }
+
+            var title = titleLabel.transform;
+            title.localScale = Vector3.zero;
+            foreach (var c in cards) c.transform.localScale = Vector3.zero;
+
+            yield return new WaitForSecondsRealtime(0.05f);
+            StartCoroutine(Ease.Tween(0.35f, t => title.localScale = Vector3.one * t, Ease.OutBack));
+
+            foreach (var c in cards)
+            {
+                if (!c.gameObject.activeSelf) continue;
+                var tr = c.transform;
+                StartCoroutine(Ease.Tween(0.25f, t => tr.localScale = Vector3.one * t, Ease.OutBack));
+                yield return new WaitForSecondsRealtime(0.06f);
+            }
         }
 
         private void SetCardsInteractable(bool value)

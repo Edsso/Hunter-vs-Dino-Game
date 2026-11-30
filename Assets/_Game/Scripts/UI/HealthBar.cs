@@ -13,6 +13,10 @@ namespace HunterVsDino.UI
         [SerializeField] private Health target;
         [SerializeField] private RectTransform fill;
         [SerializeField] private TMPro.TMP_Text label;
+        [Tooltip("How fast the bar catches up (numbers animate, never snap).")]
+        [SerializeField] private float smoothing = 12f;
+
+        private float shown = 1f, wanted = 1f;
 
         private void Update()
         {
@@ -21,6 +25,9 @@ namespace HunterVsDino.UI
                 if (PlayerRegistry.All.Count == 0) return;
                 Bind(PlayerRegistry.All[0].Health);
             }
+
+            shown = Mathf.Lerp(shown, wanted, 1f - Mathf.Exp(-smoothing * Time.unscaledDeltaTime));
+            if (fill != null) fill.localScale = new Vector3(shown, 1f, 1f);
         }
 
         public void Bind(Health health)
@@ -41,7 +48,7 @@ namespace HunterVsDino.UI
 
         private void Refresh(Health h)
         {
-            if (fill != null) fill.localScale = new Vector3(h.Normalized, 1f, 1f);
+            wanted = h.Normalized;
             if (label != null) label.text = $"{Mathf.CeilToInt(h.Current)} / {Mathf.CeilToInt(h.Max)}";
         }
     }

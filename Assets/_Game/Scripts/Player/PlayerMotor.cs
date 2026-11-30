@@ -18,6 +18,7 @@ namespace HunterVsDino.Players
         [SerializeField] private bool rotateVisual;
 
         private SpriteRenderer visualRenderer;
+        private HunterVsDino.FX.SpriteAnimator animator;
 
         private Rigidbody2D body;
         private Vector2 moveIntent;
@@ -41,12 +42,20 @@ namespace HunterVsDino.Players
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
-            if (visual != null) visualRenderer = visual.GetComponent<SpriteRenderer>();
+            if (visual != null)
+            {
+                visualRenderer = visual.GetComponent<SpriteRenderer>();
+                animator = visual.GetComponent<HunterVsDino.FX.SpriteAnimator>();
+            }
         }
+
+        /// <summary>The hunter's walk animator (pickups use it for a little pop).</summary>
+        public HunterVsDino.FX.SpriteAnimator Animator => animator;
 
         private void FixedUpdate()
         {
             body.linearVelocity = moveIntent * moveSpeed;
+            if (animator != null) animator.Speed = moveIntent.magnitude * moveSpeed;
 
             if (moveIntent.sqrMagnitude > 0.01f)
             {

@@ -43,6 +43,8 @@ namespace HunterVsDino.Enemies
         private void OnBossDied(EnemyController boss)
         {
             boss.Died -= OnBossDied;
+            HunterVsDino.Core.Feel.HitStop(0.25f);
+            HunterVsDino.Core.Feel.Shake(1f);
             gameManager.Victory();
         }
     }

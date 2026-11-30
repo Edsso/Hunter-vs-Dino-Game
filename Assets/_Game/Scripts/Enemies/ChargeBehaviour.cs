@@ -67,6 +67,7 @@ namespace HunterVsDino.Enemies
                     if (visual != null) visual.localScale = Vector3.one;
                     enemy.SetVelocityOverride(direction * enemy.Data.moveSpeed * chargeSpeedMultiplier);
                     Enter(State.Charge, chargeTime);
+                    if (enemy.Data.size >= 1.5f) HunterVsDino.Core.Feel.Shake(enemy.Data.isBoss ? 0.45f : 0.12f);
                     break;
 
                 case State.Charge:

@@ -52,7 +52,8 @@ namespace HunterVsDino.Combat
         private void Explode()
         {
             CombatQuery.DamageCircle(to, radius, damage, buffer);
-            if (blastFx != null) FxFlash.Spawn(blastFx, to, radius, 0f, new Color(1f, 0.6f, 0.2f, 0.6f));
+            if (blastFx != null) FxFlash.Spawn(blastFx, to, radius, 0f, HunterVsDino.Core.Palette.WithAlpha(HunterVsDino.Core.Palette.Gold, 0.6f));
+            HunterVsDino.Core.Feel.Shake(0.08f + radius * 0.04f);
             // Etapa 4 (performance): return to a pool instead of destroying.
             Destroy(gameObject);
         }

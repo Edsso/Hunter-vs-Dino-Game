@@ -16,6 +16,9 @@ MonoBehaviour:
   isBoss: 0
   prefabOverride: {fileID: 591916147863680299, guid: 1385c2f7917eddc4fa3c8fc3cbef1a4d, type: 3}
   sprite: {fileID: 21300000, guid: 1ebf7ac6c3a937243b1a2dba295b70ed, type: 3}
+  walkFrames:
+  - {fileID: 21300000, guid: 1ebf7ac6c3a937243b1a2dba295b70ed, type: 3}
+  - {fileID: 21300000, guid: 63b838653101aae4c99df91fe3b78bcf, type: 3}
   color: {r: 1, g: 1, b: 1, a: 1}
   size: 1.6
   moveSpeed: 2
