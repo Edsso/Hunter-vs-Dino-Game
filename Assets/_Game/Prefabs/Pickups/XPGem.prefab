@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
+  m_LocalScale: {x: 0.45, y: 0.45, z: 0.45}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7349886394728835158}
@@ -45,10 +45,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a61fc892c7a700642becf81219d408c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.XPGem
-  spriteRenderer: {fileID: 5523497492719473140}
   startSpeed: 4
   acceleration: 30
   collectDistance: 0.35
+  spriteRenderer: {fileID: 5523497492719473140}
 --- !u!1 &6737409736290423277
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,8 +130,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 6dcf1348bb5d5d3498f2c77a48f2cd9c, type: 3}
-  m_Color: {r: 0.3, g: 0.85, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: a9a0406ec86762d4c8890446631efc6c, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

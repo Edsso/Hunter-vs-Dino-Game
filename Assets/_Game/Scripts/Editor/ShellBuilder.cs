@@ -222,7 +222,7 @@ namespace HunterVsDino.EditorTools
                 var card = Panel("Card" + (i + 1), host, Palette.Ground, raycast: false);
                 Center(card, new Vector2(x, y), size);
                 card.gameObject.AddComponent<Outline>().effectColor = Palette.CharacterSecondary.WithAlpha(0.5f);
-                var accent = Panel("Accent", card, Color.white, raycast: false);
+                var accent = Panel("Accent", card, Palette.DNA, raycast: false);
                 accent.anchorMin = new Vector2(0, 1); accent.anchorMax = new Vector2(1, 1); accent.pivot = new Vector2(0.5f, 1);
                 accent.sizeDelta = new Vector2(0, 10); accent.anchoredPosition = Vector2.zero;
                 var title = Text("Title", card, "Upgrade", 32, Palette.Text, new Vector2(0, 85), new Vector2(370, 44), bold: true);
@@ -429,6 +429,15 @@ namespace HunterVsDino.EditorTools
             var item = go.transform.Find("Template/Viewport/Content/Item");
             ((RectTransform)item).sizeDelta = new Vector2(0, 40);
             foreach (var t in template.GetComponentsInChildren<TMPro.TMP_Text>(true)) t.color = Palette.Text;
+            // No default-gray/white left in the dropdown (scorecard palette scan).
+            item.Find("Item Background").GetComponent<Image>().color = Palette.Ground;
+            item.Find("Item Checkmark").GetComponent<Image>().color = Palette.AccentXP;
+            go.transform.Find("Arrow").GetComponent<Image>().color = Palette.Shadow;
+            var handle = template.Find("Scrollbar/Sliding Area/Handle");
+            if (handle) handle.GetComponent<Image>().color = Palette.CharacterSecondary;
+            var sbBg = template.Find("Scrollbar");
+            if (sbBg) sbBg.GetComponent<Image>().color = Palette.Shadow;
+            template.Find("Viewport").GetComponent<Image>().color = Palette.Shadow; // mask graphic
             var d = go.GetComponent<TMPro.TMP_Dropdown>(); var c = d.colors; c.highlightedColor = Palette.Gold; c.selectedColor = Palette.Gold; d.colors = c;
             return d;
         }

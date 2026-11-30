@@ -30,9 +30,9 @@ MonoBehaviour:
   pierce: 1
   area: 1.5
   effectDuration: 2
-  projectileSprite: {fileID: 21300000, guid: e23259d4da7592d4cb9b21b1f2af0a81, type: 3}
-  projectileColor: {r: 1, g: 0.85, b: 0.3, a: 1}
-  projectileSize: 0.22
+  projectileSprite: {fileID: 21300000, guid: 23857d4843a01994cb67caa6893d0ae6, type: 3}
+  projectileColor: {r: 1, g: 1, b: 1, a: 1}
+  projectileSize: 0.32
   levels: []
   evolvesInto: {fileID: 0}
   evolutionPassive: {fileID: 0}
