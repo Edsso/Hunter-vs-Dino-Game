@@ -15,9 +15,9 @@ MonoBehaviour:
   displayName: T-Rex
   isBoss: 1
   prefabOverride: {fileID: 33319524112779294, guid: f283e31250cdab84ca9832e504643ab4, type: 3}
-  sprite: {fileID: 21300000, guid: 3532a4a7c8fb34045a80f52e9383fe5b, type: 3}
-  color: {r: 0.45, g: 0.12, b: 0.1, a: 1}
-  size: 2.6
+  sprite: {fileID: 21300000, guid: eb6c7b44ce4c32f4bbed74057df08584, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  size: 3.2
   moveSpeed: 2.8
   maxHealth: 400
   contactDamage: 25

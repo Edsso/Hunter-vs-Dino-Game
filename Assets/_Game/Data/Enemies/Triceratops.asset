@@ -15,9 +15,9 @@ MonoBehaviour:
   displayName: Triceratops
   isBoss: 0
   prefabOverride: {fileID: 591916147863680299, guid: 1385c2f7917eddc4fa3c8fc3cbef1a4d, type: 3}
-  sprite: {fileID: 21300000, guid: 3532a4a7c8fb34045a80f52e9383fe5b, type: 3}
-  color: {r: 0.55, g: 0.6, b: 0.65, a: 1}
-  size: 1.4
+  sprite: {fileID: 21300000, guid: 1ebf7ac6c3a937243b1a2dba295b70ed, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  size: 1.6
   moveSpeed: 2
   maxHealth: 50
   contactDamage: 12

@@ -15,9 +15,9 @@ MonoBehaviour:
   displayName: Anquilossauro
   isBoss: 0
   prefabOverride: {fileID: 0}
-  sprite: {fileID: 21300000, guid: e23259d4da7592d4cb9b21b1f2af0a81, type: 3}
-  color: {r: 0.45, g: 0.5, b: 0.25, a: 1}
-  size: 1.6
+  sprite: {fileID: 21300000, guid: 9e6e23143eecb1944af9189b76375165, type: 3}
+  color: {r: 1, g: 1, b: 1, a: 1}
+  size: 1.8
   moveSpeed: 1.6
   maxHealth: 80
   contactDamage: 10

@@ -11,8 +11,13 @@ namespace HunterVsDino.Players
     {
         [SerializeField] private float moveSpeed = 5f;
 
-        [Tooltip("Optional child that rotates to face the move direction (the triangle).")]
+        [Tooltip("Optional child that shows the hunter.")]
         [SerializeField] private Transform visual;
+        [Tooltip("On: rotate the visual toward the move direction (top-down arrow). " +
+                 "Off: side-view sprite, mirrored when moving left (pixel art).")]
+        [SerializeField] private bool rotateVisual;
+
+        private SpriteRenderer visualRenderer;
 
         private Rigidbody2D body;
         private Vector2 moveIntent;
@@ -36,6 +41,7 @@ namespace HunterVsDino.Players
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            if (visual != null) visualRenderer = visual.GetComponent<SpriteRenderer>();
         }
 
         private void FixedUpdate()
@@ -45,10 +51,14 @@ namespace HunterVsDino.Players
             if (moveIntent.sqrMagnitude > 0.01f)
             {
                 FacingDirection = moveIntent.normalized;
-                if (visual != null)
+                if (visual != null && rotateVisual)
                 {
                     float angle = Mathf.Atan2(FacingDirection.y, FacingDirection.x) * Mathf.Rad2Deg - 90f;
                     visual.rotation = Quaternion.Euler(0f, 0f, angle);
+                }
+                else if (visualRenderer != null && Mathf.Abs(FacingDirection.x) > 0.1f)
+                {
+                    visualRenderer.flipX = FacingDirection.x < 0f; // art faces right
                 }
             }
         }

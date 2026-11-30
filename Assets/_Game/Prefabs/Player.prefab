@@ -153,6 +153,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Players.PlayerMotor
   moveSpeed: 5
   visual: {fileID: 411571496246116689}
+  rotateVisual: 0
 --- !u!114 &2630881642439816682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -249,6 +250,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6fd5e10772bab1f4cae21760c1367911, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Players.PlayerStats
+  baseMaxAllies: 3
 --- !u!114 &1447691002331966826
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -303,7 +305,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.25, y: 1.25, z: 1.25}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1329392926358366108}
@@ -357,8 +359,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 5752aff964a641846ba8562476ff58a4, type: 3}
-  m_Color: {r: 0.95, g: 0.75, b: 0.35, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 8fe561a16c84f274d8a71166f9da659a, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

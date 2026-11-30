@@ -207,6 +207,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Enemies.EnemyController
   data: {fileID: 0}
   spriteRenderer: {fileID: 8350005873322557403}
+  allyTint: {r: 0.35, g: 1, b: 0.45, a: 1}
+  allyTintAmount: 0.6
+  allySpeedMultiplier: 1.2
+  allyFollowDistance: 2
+  allySearchRadius: 12
 --- !u!114 &4111007667898124902
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -234,7 +239,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Combat.DamageFlash
   health: {fileID: 4111007667898124902}
   spriteRenderer: {fileID: 8350005873322557403}
-  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
   duration: 0.1
 --- !u!114 &4461921704211043680
 MonoBehaviour:
@@ -249,3 +254,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Enemies.EnemyContactDamage
   hitInterval: 0.75
+  allyDamageMultiplier: 3
