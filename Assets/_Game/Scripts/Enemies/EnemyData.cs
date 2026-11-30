@@ -27,6 +27,15 @@ namespace HunterVsDino.Enemies
         [Min(0f)] public float contactDamage = 5f;
         [Min(0)] public int xpValue = 1;
 
+        [Header("DNA (meta-progression)")]
+        [Tooltip("Stable id used in the save file. Don't change it after release.")]
+        public string speciesId;
+        [Tooltip("Chance (0-1) of dropping DNA on death.")]
+        [Range(0f, 1f)] public float dnaChance = 0.05f;
+        [Min(0)] public int dnaAmount = 1;
+        [Tooltip("DNA earned for taming one (the hunter's specialty pays better than killing).")]
+        [Min(0)] public int tameDnaReward = 1;
+
         [Header("Physics")]
         [Tooltip("Heavier dinos push lighter ones out of the way.")]
         [Min(0.01f)] public float mass = 1f;

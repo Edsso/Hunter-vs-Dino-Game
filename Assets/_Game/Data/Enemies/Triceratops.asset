@@ -22,4 +22,8 @@ MonoBehaviour:
   maxHealth: 50
   contactDamage: 12
   xpValue: 4
+  speciesId: Triceratops
+  dnaChance: 0.3
+  dnaAmount: 2
+  tameDnaReward: 3
   mass: 12

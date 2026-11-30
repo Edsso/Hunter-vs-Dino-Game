@@ -7,7 +7,7 @@ namespace HunterVsDino.Core
     /// <summary>
     /// Dev-only shortcuts. Only active in the Editor and in Development Builds.
     /// F1: toggle game speed x1 / x10.   F2: jump the run clock forward 1 minute.
-    /// F3: give the local player enough XP for one level.
+    /// F3: give the local player enough XP for one level.   F9: wipe the save file.
     /// </summary>
     public class DebugTools : MonoBehaviour
     {
@@ -41,6 +41,12 @@ namespace HunterVsDino.Core
             {
                 var xp = PlayerRegistry.All[0].Experience;
                 xp.AddXP(xp.XPToNextLevel - xp.CurrentXP);
+            }
+
+            if (kb.f9Key.wasPressedThisFrame)
+            {
+                SaveSystem.ResetSave();
+                Debug.Log($"[Debug] save reset ({SaveSystem.FilePath})");
             }
         }
     }

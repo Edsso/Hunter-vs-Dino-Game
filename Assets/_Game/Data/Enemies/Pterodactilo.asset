@@ -22,4 +22,8 @@ MonoBehaviour:
   maxHealth: 8
   contactDamage: 4
   xpValue: 2
+  speciesId: Pterodactilo
+  dnaChance: 0.06
+  dnaAmount: 1
+  tameDnaReward: 1
   mass: 0.5

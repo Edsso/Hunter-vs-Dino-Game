@@ -22,4 +22,8 @@ MonoBehaviour:
   maxHealth: 3
   contactDamage: 2
   xpValue: 1
+  speciesId: Compsognathus
+  dnaChance: 0.02
+  dnaAmount: 1
+  tameDnaReward: 1
   mass: 0.3

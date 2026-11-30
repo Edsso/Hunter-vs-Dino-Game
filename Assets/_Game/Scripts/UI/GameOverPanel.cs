@@ -15,6 +15,8 @@ namespace HunterVsDino.UI
         [SerializeField] private TMPro.TMP_Text titleLabel;
         [SerializeField] private TMPro.TMP_Text timeLabel;
         [SerializeField] private UnityEngine.UI.Button restartButton;
+        [SerializeField] private RunStats runStats;
+        [SerializeField] private TMPro.TMP_Text summaryLabel;
 
         [Header("Texts")]
         [SerializeField] private string defeatTitle = "VOCÊ FOI DEVORADO";
@@ -47,7 +49,30 @@ namespace HunterVsDino.UI
             float t = gameManager.Timer.Elapsed;
             string time = $"{Mathf.FloorToInt(t / 60f):00}:{Mathf.FloorToInt(t % 60f):00}";
             timeLabel.text = victory ? $"Caçada completa em {time}" : $"Você sobreviveu {time}";
+            if (summaryLabel != null && runStats != null) summaryLabel.text = BuildSummary();
             if (restartButton != null) restartButton.Select();
+        }
+
+        private string BuildSummary()
+        {
+            // The save may be written just before or after this handler runs; count this run once.
+            int savedTotal = SaveSystem.Data.dnaTotal + (runStats.IsCommitted ? 0 : runStats.TotalDNA);
+            var sb = new System.Text.StringBuilder();
+            sb.Append($"Abates {runStats.TotalKills}   ·   Domados {runStats.TotalTames}   ·   DNA +{runStats.TotalDNA} (total {savedTotal})");
+
+            if (runStats.DnaBySpecies.Count > 0)
+            {
+                sb.Append("\n<size=80%><color=#E8A8FF>");
+                bool first = true;
+                foreach (var kv in runStats.DnaBySpecies)
+                {
+                    if (!first) sb.Append("   ");
+                    sb.Append($"{kv.Key.displayName} ×{kv.Value}");
+                    first = false;
+                }
+                sb.Append("</color></size>");
+            }
+            return sb.ToString();
         }
 
         private void Update()

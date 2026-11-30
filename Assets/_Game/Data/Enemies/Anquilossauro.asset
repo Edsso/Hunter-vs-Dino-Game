@@ -22,4 +22,8 @@ MonoBehaviour:
   maxHealth: 80
   contactDamage: 10
   xpValue: 5
+  speciesId: Anquilossauro
+  dnaChance: 0.25
+  dnaAmount: 2
+  tameDnaReward: 3
   mass: 20

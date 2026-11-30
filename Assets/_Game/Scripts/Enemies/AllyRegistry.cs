@@ -11,6 +11,11 @@ namespace HunterVsDino.Enemies
 
         public static IReadOnlyList<EnemyController> All => allies;
 
+        /// <summary>A dino was tamed (stats, DNA reward, effects listen here).</summary>
+        public static event System.Action<EnemyController> AllyTamed;
+
+        internal static void RaiseTamed(EnemyController ally) => AllyTamed?.Invoke(ally);
+
         public static void Register(EnemyController ally)
         {
             if (!allies.Contains(ally)) allies.Add(ally);
@@ -26,6 +31,10 @@ namespace HunterVsDino.Enemies
         }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => allies.Clear();
+        private static void ResetStatics()
+        {
+            allies.Clear();
+            AllyTamed = null;
+        }
     }
 }

@@ -136,6 +136,7 @@ namespace HunterVsDino.Enemies
             if (spriteRenderer != null) spriteRenderer.color = Color.Lerp(data.color, allyTint, allyTintAmount);
 
             Tamed?.Invoke(this);
+            AllyRegistry.RaiseTamed(this);
         }
 
         private void LeaveAllySide()

@@ -22,4 +22,8 @@ MonoBehaviour:
   maxHealth: 400
   contactDamage: 25
   xpValue: 0
+  speciesId: TRex
+  dnaChance: 1
+  dnaAmount: 10
+  tameDnaReward: 0
   mass: 50

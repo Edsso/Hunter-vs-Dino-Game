@@ -1,17 +1,19 @@
+using HunterVsDino.Players;
 using UnityEngine;
 
 namespace HunterVsDino.Progression
 {
     /// <summary>
-    /// Pulls XP gems inside <see cref="MagnetRadius"/> toward the hunter and gives their XP to
-    /// <see cref="PlayerExperience"/>. The radius is a stat upgrades can raise.
+    /// Pulls pickups (XP gems, DNA) inside <see cref="MagnetRadius"/> toward the hunter and hands them
+    /// their reward on arrival. The radius is a stat upgrades can raise.
     /// </summary>
     [RequireComponent(typeof(PlayerExperience))]
     public class PlayerPickupCollector : MonoBehaviour
     {
         [SerializeField, Min(0.1f)] private float magnetRadius = 2f;
 
-        private PlayerExperience experience;
+        public PlayerExperience Experience { get; private set; }
+        public Player Owner { get; private set; }
 
         public float MagnetRadius
         {
@@ -21,23 +23,22 @@ namespace HunterVsDino.Progression
 
         private void Awake()
         {
-            experience = GetComponent<PlayerExperience>();
+            Experience = GetComponent<PlayerExperience>();
+            Owner = GetComponent<Player>();
         }
 
         private void Update()
         {
             Vector2 pos = transform.position;
             float r2 = magnetRadius * magnetRadius;
-            var gems = XPGem.Active;
-            for (int i = 0; i < gems.Count; i++)
+            var pickups = Pickup.Active;
+            for (int i = 0; i < pickups.Count; i++)
             {
-                var gem = gems[i];
-                if (gem.IsAttracted) continue;
-                if (((Vector2)gem.transform.position - pos).sqrMagnitude <= r2) gem.Attract(this);
+                var p = pickups[i];
+                if (p.IsAttracted) continue;
+                if (((Vector2)p.transform.position - pos).sqrMagnitude <= r2) p.Attract(this);
             }
         }
-
-        public void Collect(XPGem gem) => experience.AddXP(gem.Value);
 
         private void OnDrawGizmosSelected()
         {
