@@ -50,3 +50,5 @@ MonoBehaviour:
       value: 1
     - stat: 1
       value: 0.15
+  evolvesInto: {fileID: 11400000, guid: d9be6c0f3f246354c916a61fe13496a5, type: 2}
+  evolutionPassive: {fileID: 11400000, guid: e010a00c9cbf4834ba0747c603e490bd, type: 2}

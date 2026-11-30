@@ -42,7 +42,12 @@ namespace HunterVsDino.Combat
             return null;
         }
 
-        public bool Has(WeaponData data) => Get(data) != null;
+        /// <summary>True if the hunter carries this weapon or already evolved it.</summary>
+        public bool Has(WeaponData data)
+        {
+            foreach (var w in weapons) if (w.Data == data || w.EvolvedFrom == data) return true;
+            return false;
+        }
 
         public Weapon Add(WeaponData data)
         {
@@ -54,12 +59,33 @@ namespace HunterVsDino.Combat
             if (Has(data)) return Get(data);
             if (!HasFreeSlot) return null;
 
+            var weapon = Spawn(data);
+            weapons.Add(weapon);
+            Changed?.Invoke(this);
+            return weapon;
+        }
+
+        /// <summary>Replace a max-level weapon with its evolution, in the same slot.</summary>
+        public Weapon Evolve(WeaponData baseWeapon)
+        {
+            var old = Get(baseWeapon);
+            if (old == null || !old.IsMaxLevel || !baseWeapon.CanEvolve) return null;
+
+            int slot = weapons.IndexOf(old);
+            var evolved = Spawn(baseWeapon.evolvesInto);
+            evolved.EvolvedFrom = baseWeapon;
+            weapons[slot] = evolved;
+            Destroy(old.gameObject);
+            Changed?.Invoke(this);
+            return evolved;
+        }
+
+        private Weapon Spawn(WeaponData data)
+        {
             var weapon = Instantiate(data.weaponPrefab, weaponsRoot);
             weapon.name = data.displayName;
             weapon.transform.localPosition = Vector3.zero;
             weapon.Init(data, stats);
-            weapons.Add(weapon);
-            Changed?.Invoke(this);
             return weapon;
         }
 

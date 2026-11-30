@@ -65,5 +65,13 @@ namespace HunterVsDino.Combat
         public List<WeaponLevel> levels = new();
 
         public int MaxLevel => levels.Count + 1;
+
+        [Header("Evolution")]
+        [Tooltip("Weapon this becomes when it is at max level and the hunter has the passive below.")]
+        public WeaponData evolvesInto;
+        [Tooltip("Passive upgrade (any level) needed to evolve.")]
+        public UpgradeData evolutionPassive;
+
+        public bool CanEvolve => evolvesInto != null && evolutionPassive != null;
     }
 }

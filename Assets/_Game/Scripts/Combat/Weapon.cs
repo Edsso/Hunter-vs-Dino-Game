@@ -35,6 +35,8 @@ namespace HunterVsDino.Combat
 
         public WeaponData Data => data;
         public int Level { get; private set; } = 1;
+        /// <summary>Base weapon this one evolved from (null for a normal weapon).</summary>
+        public WeaponData EvolvedFrom { get; set; }
         public bool IsMaxLevel => data == null || Level >= data.MaxLevel;
 
         public void Init(WeaponData weaponData, PlayerStats owner)

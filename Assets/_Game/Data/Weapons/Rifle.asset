@@ -26,6 +26,8 @@ MonoBehaviour:
   projectileSpeed: 14
   projectileLifetime: 1.5
   pierce: 0
+  area: 1.5
+  effectDuration: 2
   projectileSprite: {fileID: 21300000, guid: e23259d4da7592d4cb9b21b1f2af0a81, type: 3}
   projectileColor: {r: 1, g: 0.95, b: 0.6, a: 1}
   projectileSize: 0.25
@@ -48,3 +50,5 @@ MonoBehaviour:
       value: 1
     - stat: 1
       value: 0.15
+  evolvesInto: {fileID: 11400000, guid: 3a462ee0f506bb948a07257c2c423a2a, type: 2}
+  evolutionPassive: {fileID: 11400000, guid: d420eb778eab51e46a92db757bc0101f, type: 2}

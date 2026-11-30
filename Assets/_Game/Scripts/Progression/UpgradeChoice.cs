@@ -7,10 +7,14 @@ namespace HunterVsDino.Progression
     {
         Passive,
         NewWeapon,
-        WeaponLevel
+        WeaponLevel,
+        Evolution
     }
 
-    /// <summary>One option on the level-up screen: a passive upgrade, a new weapon, or a weapon level.</summary>
+    /// <summary>
+    /// One option on the level-up screen: a passive upgrade, a new weapon, a weapon level,
+    /// or the evolution of a max-level weapon (Weapon = the base weapon).
+    /// </summary>
     public class UpgradeChoice
     {
         public UpgradeKind Kind { get; private set; }
@@ -43,6 +47,17 @@ namespace HunterVsDino.Progression
             LevelText = "NOVA ARMA",
             Accent = w.accentColor,
             Weight = w.weight
+        };
+
+        public static UpgradeChoice ForEvolution(WeaponData baseWeapon) => new()
+        {
+            Kind = UpgradeKind.Evolution,
+            Weapon = baseWeapon,
+            Title = baseWeapon.evolvesInto.displayName,
+            Description = $"{baseWeapon.evolvesInto.description}\n<size=80%><color=#FFD666>{baseWeapon.displayName} + {baseWeapon.evolutionPassive.displayName}</color></size>",
+            LevelText = "EVOLUÇÃO!",
+            Accent = new Color(1f, 0.82f, 0.3f),
+            Weight = 100f
         };
 
         public static UpgradeChoice ForWeaponLevel(WeaponData w, int currentLevel) => new()

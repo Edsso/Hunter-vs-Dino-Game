@@ -46,19 +46,44 @@ namespace HunterVsDino.Progression
                 {
                     if (!owned.IsMaxLevel) list.Add(UpgradeChoice.ForWeaponLevel(w, owned.Level));
                 }
-                else if (weapons.HasFreeSlot && w.weaponPrefab != null)
+                else if (!weapons.Has(w) && weapons.HasFreeSlot && w.weaponPrefab != null) // Has() also covers evolved ones
                 {
                     list.Add(UpgradeChoice.ForNewWeapon(w));
                 }
             }
+
+            list.AddRange(GetEvolutions());
             return list;
         }
 
-        /// <summary>Up to <paramref name="count"/> different options, weighted at random.</summary>
+        /// <summary>Max-level weapons whose evolution passive the hunter already has.</summary>
+        public List<UpgradeChoice> GetEvolutions()
+        {
+            var list = new List<UpgradeChoice>();
+            foreach (var w in weapons.Weapons)
+            {
+                var d = w.Data;
+                if (w.EvolvedFrom == null && w.IsMaxLevel && d.CanEvolve && GetLevel(d.evolutionPassive) > 0)
+                    list.Add(UpgradeChoice.ForEvolution(d));
+            }
+            return list;
+        }
+
+        /// <summary>
+        /// Up to <paramref name="count"/> different options. Available evolutions always come first
+        /// (they are the big reward of a build); the rest are weighted at random.
+        /// </summary>
         public List<UpgradeChoice> RollChoices(UpgradePool pool, int count)
         {
             var candidates = GetCandidates(pool);
             var result = new List<UpgradeChoice>();
+
+            for (int i = candidates.Count - 1; i >= 0 && result.Count < count; i--)
+            {
+                if (candidates[i].Kind != UpgradeKind.Evolution) continue;
+                result.Add(candidates[i]);
+                candidates.RemoveAt(i);
+            }
 
             while (result.Count < count && candidates.Count > 0)
             {
@@ -93,6 +118,9 @@ namespace HunterVsDino.Progression
                     break;
                 case UpgradeKind.WeaponLevel:
                     weapons.LevelUp(choice.Weapon);
+                    break;
+                case UpgradeKind.Evolution:
+                    weapons.Evolve(choice.Weapon);
                     break;
             }
         }
