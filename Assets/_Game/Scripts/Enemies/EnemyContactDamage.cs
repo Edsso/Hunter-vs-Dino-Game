@@ -4,13 +4,15 @@ using UnityEngine;
 namespace HunterVsDino.Enemies
 {
     /// <summary>
-    /// Hurts a hunter while touching it, at most once per <see cref="hitInterval"/>.
-    /// Each dino has its own cooldown, so being surrounded hurts more (survivors-like feel).
+    /// Contact damage, at most once per <see cref="hitInterval"/> per dino (being surrounded hurts more).
+    /// Wild dinos hurt hunters and tamed allies; a tamed ally hurts wild dinos instead.
     /// </summary>
     [RequireComponent(typeof(EnemyController))]
     public class EnemyContactDamage : MonoBehaviour
     {
         [SerializeField, Min(0.05f)] private float hitInterval = 0.75f;
+        [Tooltip("Allies hit harder than they did as enemies, so they stay useful as dino health scales up.")]
+        [SerializeField, Min(0f)] private float allyDamageMultiplier = 3f;
 
         private EnemyController enemy;
         private float nextHitTime;
@@ -30,10 +32,25 @@ namespace HunterVsDino.Enemies
 
         private void TryHit(Collision2D collision)
         {
-            if (Time.time < nextHitTime || enemy.Data == null) return;
-            if (!collision.collider.TryGetComponent(out Player player) || player.IsDead) return;
+            if (Time.time < nextHitTime || enemy.Data == null || enemy.Health.IsDead) return;
 
-            player.Health.TakeDamage(enemy.ContactDamage);
+            var other = collision.collider;
+            if (enemy.IsAlly)
+            {
+                if (!other.TryGetComponent(out EnemyController wild) || wild.IsAlly || wild.Health.IsDead) return;
+                wild.Health.TakeDamage(enemy.ContactDamage * allyDamageMultiplier);
+            }
+            else if (other.TryGetComponent(out Player player))
+            {
+                if (player.IsDead) return;
+                player.Health.TakeDamage(enemy.ContactDamage);
+            }
+            else if (other.TryGetComponent(out EnemyController ally) && ally.IsAlly && !ally.Health.IsDead)
+            {
+                ally.Health.TakeDamage(enemy.ContactDamage);
+            }
+            else return;
+
             nextHitTime = Time.time + hitInterval;
         }
     }

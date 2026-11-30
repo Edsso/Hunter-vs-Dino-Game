@@ -33,15 +33,18 @@ namespace HunterVsDino.Enemies
             enemy = GetComponent<EnemyController>();
             visual = enemy.SpriteRenderer != null ? enemy.SpriteRenderer.transform : null;
             enemy.Initialized += _ => ResetState();
+            enemy.Tamed += _ => ResetState(); // a tamed trike restarts calm, then charges at enemies
             ResetState();
         }
 
         private void ResetState()
         {
+            bool wasActing = state != State.Chase;
             state = State.Chase;
             nextCharge = Time.time + Random.Range(1f, cooldown);
             if (visual != null) visual.localScale = Vector3.one;
             enemy.EndAction(this);
+            if (wasActing) enemy.ClearVelocityOverride();
         }
 
         private void Update()
@@ -50,7 +53,7 @@ namespace HunterVsDino.Enemies
             {
                 case State.Chase:
                     if (Time.time < nextCharge || enemy.IsRooted) return;
-                    Vector2 dir = enemy.DirectionToNearestPlayer(out float dist);
+                    Vector2 dir = enemy.DirectionToTarget(out float dist);
                     if (dist > triggerRange || dir == Vector2.zero || !enemy.TryBeginAction(this)) return;
                     direction = dir;
                     enemy.SetVelocityOverride(Vector2.zero);

@@ -17,7 +17,8 @@ namespace HunterVsDino.Progression
         [Tooltip("+30 = heals 30 now (one-off)")] HealFlat,
         // Append new stats at the end only: assets store the enum as a number.
         [Tooltip("+0.15 = +15% area (blasts, slashes, traps)")] AreaPercent,
-        [Tooltip("+0.2 = +20% effect duration (traps, roots)")] DurationPercent
+        [Tooltip("+0.2 = +20% effect duration (traps, roots, tamed allies)")] DurationPercent,
+        [Tooltip("+1 = one more tamed dino at the same time")] MaxAlliesFlat
     }
 
     [Serializable]
@@ -45,6 +46,9 @@ namespace HunterVsDino.Progression
 
         [Tooltip("Relative chance of being offered.")]
         [Min(0.01f)] public float weight = 1f;
+
+        [Tooltip("Only offered to hunters carrying this weapon (e.g. Domador needs the Boleadeira). Empty = always.")]
+        public HunterVsDino.Combat.WeaponData requiresWeapon;
 
         public List<StatModifier> modifiers = new();
     }

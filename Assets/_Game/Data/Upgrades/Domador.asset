@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 887a278f572998642ab4f5c46f9a7f9f, type: 3}
+  m_Name: Domador
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.UpgradeData
+  displayName: Domador
+  description: +1 dino domado ao mesmo tempo.
+  accentColor: {r: 0.35, g: 1, b: 0.45, a: 1}
+  icon: {fileID: 0}
+  maxLevel: 3
+  weight: 0.9
+  requiresWeapon: {fileID: 11400000, guid: 1154e135ca1bb47448c187844bf5efc3, type: 2}
+  modifiers:
+  - stat: 11
+    value: 1

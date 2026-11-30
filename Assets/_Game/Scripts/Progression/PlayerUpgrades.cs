@@ -32,7 +32,11 @@ namespace HunterVsDino.Progression
             var list = new List<UpgradeChoice>();
 
             foreach (var u in pool.upgrades)
-                if (u != null && !IsMaxed(u)) list.Add(UpgradeChoice.ForPassive(u, GetLevel(u)));
+            {
+                if (u == null || IsMaxed(u)) continue;
+                if (u.requiresWeapon != null && !weapons.Has(u.requiresWeapon)) continue;
+                list.Add(UpgradeChoice.ForPassive(u, GetLevel(u)));
+            }
 
             foreach (var w in pool.weapons)
             {

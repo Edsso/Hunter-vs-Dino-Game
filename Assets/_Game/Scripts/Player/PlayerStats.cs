@@ -19,6 +19,11 @@ namespace HunterVsDino.Players
         public float AreaMultiplier { get; private set; } = 1f;
         public float DurationMultiplier { get; private set; } = 1f;
 
+        [Tooltip("Tamed dinos a hunter can have at once before upgrades.")]
+        [SerializeField, Min(0)] private int baseMaxAllies = 3;
+        public int ExtraAllies { get; private set; }
+        public int MaxAllies => baseMaxAllies + ExtraAllies;
+
         private float cooldownReduction;
         private float moveSpeedBonus;
         private float magnetBonus;
@@ -50,6 +55,7 @@ namespace HunterVsDino.Players
                 case StatType.Pierce: ExtraPierce += Mathf.RoundToInt(mod.value); break;
                 case StatType.AreaPercent: AreaMultiplier += mod.value; break;
                 case StatType.DurationPercent: DurationMultiplier += mod.value; break;
+                case StatType.MaxAlliesFlat: ExtraAllies += Mathf.RoundToInt(mod.value); break;
                 case StatType.MoveSpeedPercent:
                     moveSpeedBonus += mod.value;
                     if (motor != null) motor.MoveSpeed = baseMoveSpeed * (1f + moveSpeedBonus);

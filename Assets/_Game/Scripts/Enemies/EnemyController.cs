@@ -10,6 +10,8 @@ namespace HunterVsDino.Enemies
     /// nearest hunter. Special behaviours (charge, roar...) are extra components on a prefab variant;
     /// they take over movement with <see cref="SetVelocityOverride"/> and use the action lock so two
     /// behaviours never act at the same time.
+    /// A tamed dino (<see cref="BecomeAlly"/>) switches sides for a while: it leaves the enemy registry,
+    /// moves to the Ally layer and hunts the nearest enemy instead of the hunter.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(Health))]
     public class EnemyController : MonoBehaviour
@@ -17,11 +19,22 @@ namespace HunterVsDino.Enemies
         [SerializeField] private EnemyData data;
         [SerializeField] private SpriteRenderer spriteRenderer;
 
+        [Header("As an ally")]
+        [SerializeField] private Color allyTint = new(0.35f, 1f, 0.45f);
+        [SerializeField, Range(0f, 1f)] private float allyTintAmount = 0.6f;
+        [SerializeField] private float allySpeedMultiplier = 1.2f;
+        [Tooltip("Allies stop following when this close to their hunter (no enemy around).")]
+        [SerializeField] private float allyFollowDistance = 2f;
+        [Tooltip("Allies look for enemies within this distance.")]
+        [SerializeField] private float allySearchRadius = 12f;
+
         private Rigidbody2D body;
         private float rootedUntil;
         private bool hasVelocityOverride;
         private Vector2 velocityOverride;
         private object actionOwner;
+        private int originalLayer;
+        private float allyUntil;
 
         public EnemyData Data => data;
         public Health Health { get; private set; }
@@ -34,16 +47,23 @@ namespace HunterVsDino.Enemies
         /// <summary>Held in place (trap, bola). It can still be hit and still hurts on contact.</summary>
         public bool IsRooted => Time.time < rootedUntil;
 
+        public bool IsAlly { get; private set; }
+        public Player AllyOwner { get; private set; }
+        public float AllyTimeLeft => IsAlly ? Mathf.Max(0f, allyUntil - Time.time) : 0f;
+
         /// <summary>Raised when this dino dies (XP drops and kill counters hook in here).</summary>
         public event Action<EnemyController> Died;
         /// <summary>Raised after <see cref="Init"/>: behaviours reset their state here (works with pooling).</summary>
         public event Action<EnemyController> Initialized;
+        /// <summary>Raised when the dino is tamed.</summary>
+        public event Action<EnemyController> Tamed;
 
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             Health = GetComponent<Health>();
             Health.Died += OnDied;
+            originalLayer = gameObject.layer;
             if (data != null) ApplyData();
         }
 
@@ -55,7 +75,8 @@ namespace HunterVsDino.Enemies
         private void OnDied()
         {
             Died?.Invoke(this);
-            EnemyRegistry.RaiseDied(this);
+            // Allies that fall don't give XP/DNA: they were already "won".
+            if (!IsAlly) EnemyRegistry.RaiseDied(this);
             // Etapa 4 (performance): return to a pool instead of destroying.
             Destroy(gameObject);
         }
@@ -66,6 +87,7 @@ namespace HunterVsDino.Enemies
         /// </summary>
         public void Init(EnemyData enemyData, Vector2 position, float healthMultiplier = 1f, float damageMultiplier = 1f)
         {
+            if (IsAlly) LeaveAllySide();
             data = enemyData;
             rootedUntil = 0f;
             hasVelocityOverride = false;
@@ -89,6 +111,53 @@ namespace HunterVsDino.Enemies
                 if (data.sprite != null) spriteRenderer.sprite = data.sprite;
                 spriteRenderer.color = data.color;
             }
+        }
+
+        // ---------- Taming ----------
+
+        public bool CanBeTamed => !IsAlly && data != null && !data.isBoss && !Health.IsDead;
+
+        /// <summary>Switch sides for <paramref name="duration"/> seconds, fighting for <paramref name="owner"/>.</summary>
+        public void BecomeAlly(Player owner, float duration)
+        {
+            if (!CanBeTamed) return;
+
+            IsAlly = true;
+            AllyOwner = owner;
+            allyUntil = Time.time + duration;
+
+            EnemyRegistry.Unregister(this);
+            AllyRegistry.Register(this);
+            SetLayerRecursive(LayerMask.NameToLayer("Ally"));
+
+            rootedUntil = 0f;
+            EndAction(actionOwner);
+            Health.ResetHealth(Health.Max); // back to full: a fresh companion
+            if (spriteRenderer != null) spriteRenderer.color = Color.Lerp(data.color, allyTint, allyTintAmount);
+
+            Tamed?.Invoke(this);
+        }
+
+        private void LeaveAllySide()
+        {
+            AllyRegistry.Unregister(this);
+            IsAlly = false;
+            AllyOwner = null;
+            SetLayerRecursive(originalLayer);
+            if (isActiveAndEnabled) EnemyRegistry.Register(this);
+        }
+
+        private void SetLayerRecursive(int layer)
+        {
+            foreach (var t in GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+        }
+
+        /// <summary>Ally time is over: the dino runs back to the wild.</summary>
+        private void Dismiss()
+        {
+            AllyRegistry.Unregister(this);
+            // Etapa 4 (performance): return to a pool instead of destroying.
+            Destroy(gameObject);
         }
 
         // ---------- Hooks for behaviours ----------
@@ -122,23 +191,52 @@ namespace HunterVsDino.Enemies
 
         public void EndAction(object owner)
         {
-            if (actionOwner != owner) return;
+            if (owner == null || actionOwner != owner) return;
             actionOwner = null;
             hasVelocityOverride = false;
         }
 
-        /// <summary>Unit vector toward the nearest hunter (zero if none).</summary>
-        public Vector2 DirectionToNearestPlayer(out float distance)
+        /// <summary>
+        /// Unit vector toward what this dino is after: the nearest hunter, or for an ally the nearest
+        /// enemy (zero and distance = MaxValue if there is nothing to chase).
+        /// </summary>
+        public Vector2 DirectionToTarget(out float distance)
         {
-            Player target = PlayerRegistry.GetNearest(body.position);
-            if (target == null) { distance = float.MaxValue; return Vector2.zero; }
-            Vector2 to = (Vector2)target.transform.position - body.position;
+            Vector2 targetPos;
+            if (IsAlly)
+            {
+                var enemy = EnemyRegistry.GetNearest(body.position, allySearchRadius);
+                if (enemy == null) { distance = float.MaxValue; return Vector2.zero; }
+                targetPos = enemy.transform.position;
+            }
+            else
+            {
+                Player target = PlayerRegistry.GetNearest(body.position);
+                if (target == null) { distance = float.MaxValue; return Vector2.zero; }
+                targetPos = target.transform.position;
+            }
+
+            Vector2 to = targetPos - body.position;
             distance = to.magnitude;
             return distance > 0.0001f ? to / distance : Vector2.zero;
         }
 
-        private void OnEnable() => EnemyRegistry.Register(this);
-        private void OnDisable() => EnemyRegistry.Unregister(this);
+        private void OnEnable()
+        {
+            if (IsAlly) AllyRegistry.Register(this);
+            else EnemyRegistry.Register(this);
+        }
+
+        private void OnDisable()
+        {
+            EnemyRegistry.Unregister(this);
+            AllyRegistry.Unregister(this);
+        }
+
+        private void Update()
+        {
+            if (IsAlly && Time.time >= allyUntil) Dismiss();
+        }
 
         private void FixedUpdate()
         {
@@ -154,10 +252,23 @@ namespace HunterVsDino.Enemies
                 return;
             }
 
-            Vector2 dir = DirectionToNearestPlayer(out _);
-            body.linearVelocity = dir * data.moveSpeed;
+            Vector2 dir = DirectionToTarget(out _);
+            float speed = data.moveSpeed;
 
-            // Placeholder sprites flip to face the player (works for any sprite, including final art).
+            if (IsAlly)
+            {
+                speed *= allySpeedMultiplier;
+                if (dir == Vector2.zero && AllyOwner != null)
+                {
+                    // Nothing to hunt: stay close to the hunter.
+                    Vector2 toOwner = (Vector2)AllyOwner.transform.position - body.position;
+                    dir = toOwner.magnitude > allyFollowDistance ? toOwner.normalized : Vector2.zero;
+                }
+            }
+
+            body.linearVelocity = dir * speed;
+
+            // Placeholder sprites flip to face where they go (works for any sprite, including final art).
             if (spriteRenderer != null && Mathf.Abs(dir.x) > 0.01f)
                 spriteRenderer.flipX = dir.x < 0f;
         }
