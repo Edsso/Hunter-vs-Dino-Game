@@ -33,6 +33,9 @@ namespace HunterVsDino.Combat
         public Weapon weaponPrefab;
         [Tooltip("Relative chance of being offered on level up.")]
         [Min(0.01f)] public float weight = 1f;
+        [Tooltip("Sound played each time it attacks.")]
+        public HunterVsDino.Audio.SfxId fireSound = HunterVsDino.Audio.SfxId.ShootRifle;
+        [Range(0f, 1f)] public float fireVolume = 0.5f;
 
         [Header("Firing")]
         [Min(0.05f)] public float cooldown = 1f;

@@ -54,6 +54,7 @@ namespace HunterVsDino.Combat
                 var bola = Instantiate(bolaPrefab, origin, Quaternion.identity);
                 bola.Launch(this, t, ProjectileSpeed, data);
             }
+            PlayFireSound();
             nextThrowTime = Time.time + Cooldown;
         }
 

@@ -40,6 +40,7 @@ namespace HunterVsDino.Combat
                 bomb.Launch(origin, landing, flightTime, Damage, Area, data, blastFx);
             }
 
+            PlayFireSound();
             nextThrowTime = Time.time + Cooldown;
         }
 

@@ -40,6 +40,7 @@ namespace HunterVsDino.Combat
             float start = -spread * 0.5f;
             ShotStats shot = CurrentShot;
             HunterVsDino.FX.ParticleFX.Muzzle(origin, direction);
+            PlayFireSound();
 
             for (int i = 0; i < count; i++)
             {

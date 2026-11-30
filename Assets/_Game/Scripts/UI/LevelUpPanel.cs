@@ -103,6 +103,7 @@ namespace HunterVsDino.UI
             acceptInputAt = Time.unscaledTime + inputDelay;
             SetCardsInteractable(false);
             StartCoroutine(PlayMoment());
+            HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.LevelUp);
             HunterVsDino.FX.ParticleFX.Confetti((Vector2)player.transform.position + Vector2.down * 0.5f);
         }
 
@@ -159,6 +160,7 @@ namespace HunterVsDino.UI
         {
             if (!root.activeSelf || Time.unscaledTime < acceptInputAt || choice == null) return;
 
+            HunterVsDino.Audio.AudioManager.Play(choice.Kind == UpgradeKind.Evolution ? HunterVsDino.Audio.SfxId.Evolution : HunterVsDino.Audio.SfxId.UiSelect);
             player.GetComponent<PlayerUpgrades>().Apply(choice);
             player.Experience.ConsumePendingLevelUp();
 

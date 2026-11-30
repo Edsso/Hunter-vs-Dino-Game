@@ -18,6 +18,8 @@ MonoBehaviour:
   icon: {fileID: 0}
   weaponPrefab: {fileID: 5153479662150307017, guid: a3c09fd5dad6e3d498da31d341362221, type: 3}
   weight: 1
+  fireSound: 1
+  fireVolume: 0.35
   cooldown: 0.6
   range: 9
   projectileCount: 1

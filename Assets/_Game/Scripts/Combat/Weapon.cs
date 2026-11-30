@@ -86,6 +86,8 @@ namespace HunterVsDino.Combat
         protected float Area => data.area * (1f + areaBonus) * (HasOwner ? ownerStats.AreaMultiplier : 1f);
         protected float EffectDuration => data.effectDuration * (1f + durationBonus) * (HasOwner ? ownerStats.DurationMultiplier : 1f);
 
+        protected void PlayFireSound() => HunterVsDino.Audio.AudioManager.Play(data.fireSound, data.fireVolume);
+
         /// <summary>Position the weapon attacks from (the hunter).</summary>
         protected Vector2 Origin => transform.position;
 

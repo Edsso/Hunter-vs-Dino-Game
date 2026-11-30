@@ -49,6 +49,7 @@ namespace HunterVsDino.UI
             strength = Mathf.Clamp(amount / bigHit, 0.35f, 1f);
             timer = duration;
             Feel.Shake(0.15f + 0.35f * strength);
+            HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.PlayerHurt);
             if (amount >= bigHit) Feel.HitStop(0.06f); // only the big ones (trike, T-Rex) stop time
         }
     }

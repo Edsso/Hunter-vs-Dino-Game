@@ -35,6 +35,7 @@ namespace HunterVsDino.Combat
             for (int i = 0; i < slashes; i++)
                 Slash(origin, baseAngle + 360f / slashes * i);
 
+            PlayFireSound();
             nextAttackTime = Time.time + Cooldown;
         }
 

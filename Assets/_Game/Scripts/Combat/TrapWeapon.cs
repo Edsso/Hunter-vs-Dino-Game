@@ -44,6 +44,7 @@ namespace HunterVsDino.Combat
                 active.Add(trap);
             }
 
+            PlayFireSound();
             nextDropTime = Time.time + Cooldown;
         }
 

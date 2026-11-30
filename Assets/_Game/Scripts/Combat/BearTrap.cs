@@ -51,6 +51,7 @@ namespace HunterVsDino.Combat
                 if (caught.Contains(e)) continue;
                 caught.Add(e);
                 e.Root(rootTime);
+                HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.TrapSnap);
                 e.Health.TakeDamage(damage);
                 charges--;
                 if (spriteRenderer != null) spriteRenderer.color = snapColor;

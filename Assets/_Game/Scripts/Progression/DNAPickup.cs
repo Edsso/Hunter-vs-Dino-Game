@@ -29,6 +29,7 @@ namespace HunterVsDino.Progression
         protected override void OnCollected(PlayerPickupCollector collector)
         {
             Collected?.Invoke(Species, Amount, collector.Owner);
+            HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.PickupDNA);
             HunterVsDino.FX.ParticleFX.Sparkle(collector.transform.position, HunterVsDino.Core.Palette.DNA, 8);
             HunterVsDino.FX.FloatingTextSystem.Show(collector.transform.position + Vector3.up * 0.8f,
                 $"+{Amount} DNA", HunterVsDino.Core.Palette.DNA, 1.1f);

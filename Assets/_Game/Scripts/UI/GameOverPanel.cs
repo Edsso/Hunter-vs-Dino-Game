@@ -27,7 +27,7 @@ namespace HunterVsDino.UI
         private void Awake()
         {
             root.SetActive(false);
-            if (restartButton != null) restartButton.onClick.AddListener(gameManager.Restart);
+            if (restartButton != null) restartButton.onClick.AddListener(() => { HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.UiClick); gameManager.Restart(); });
         }
 
         private void OnEnable() => gameManager.StateChanged += OnStateChanged;
