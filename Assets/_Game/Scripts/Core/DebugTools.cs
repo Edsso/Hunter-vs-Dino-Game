@@ -7,12 +7,14 @@ namespace HunterVsDino.Core
     /// <summary>
     /// Dev-only shortcuts. Only active in the Editor and in Development Builds.
     /// F1: toggle game speed x1 / x10.   F2: jump the run clock forward 1 minute.
-    /// F3: give the local player enough XP for one level.   F9: wipe the save file.
+    /// F3: give the local player enough XP for one level.   F4: toggle the balancing autopilot.
+    /// F9: wipe the save file.
     /// </summary>
     public class DebugTools : MonoBehaviour
     {
         [SerializeField] private RunTimer runTimer;
         [SerializeField] private GameManager gameManager;
+        [SerializeField] private DebugAutoPilot autoPilot;
         [SerializeField] private float fastSpeed = 10f;
 
         private void Awake()
@@ -42,6 +44,8 @@ namespace HunterVsDino.Core
                 var xp = PlayerRegistry.All[0].Experience;
                 xp.AddXP(xp.XPToNextLevel - xp.CurrentXP);
             }
+
+            if (kb.f4Key.wasPressedThisFrame && autoPilot != null) autoPilot.Toggle();
 
             if (kb.f9Key.wasPressedThisFrame)
             {

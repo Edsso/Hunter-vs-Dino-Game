@@ -19,8 +19,8 @@ MonoBehaviour:
   color: {r: 1, g: 1, b: 1, a: 1}
   size: 3.2
   moveSpeed: 2.8
-  maxHealth: 400
-  contactDamage: 25
+  maxHealth: 12000
+  contactDamage: 40
   xpValue: 0
   speciesId: TRex
   dnaChance: 1

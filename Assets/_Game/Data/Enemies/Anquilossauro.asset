@@ -25,5 +25,5 @@ MonoBehaviour:
   speciesId: Anquilossauro
   dnaChance: 0.25
   dnaAmount: 2
-  tameDnaReward: 3
+  tameDnaReward: 2
   mass: 20

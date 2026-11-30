@@ -224,7 +224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.PlayerExperience
   baseXP: 5
-  xpIncrement: 8
+  xpIncrement: 5
 --- !u!114 &5483794664122776396
 MonoBehaviour:
   m_ObjectHideFlags: 0

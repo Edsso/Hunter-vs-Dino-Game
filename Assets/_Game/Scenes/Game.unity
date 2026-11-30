@@ -1051,6 +1051,7 @@ GameObject:
   - component: {fileID: 116572888}
   - component: {fileID: 116572889}
   - component: {fileID: 116572890}
+  - component: {fileID: 116572891}
   m_Layer: 0
   m_Name: Run
   m_TagString: Untagged
@@ -1070,7 +1071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e5a56384cd97e7e4ea45775add8fcf80, type: 3}
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Core.RunTimer
-  duration: 60
+  duration: 900
   startOnAwake: 1
 --- !u!114 &116572886
 MonoBehaviour:
@@ -1086,6 +1087,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Core.DebugTools
   runTimer: {fileID: 116572885}
   gameManager: {fileID: 116572888}
+  autoPilot: {fileID: 116572891}
   fastSpeed: 10
 --- !u!4 &116572887
 Transform:
@@ -1145,6 +1147,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Core.RunStats
   gameManager: {fileID: 116572888}
+--- !u!114 &116572891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116572884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7433a44fbef7d4a478f51f58d3d44b92, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Core.DebugAutoPilot
+  gameManager: {fileID: 116572888}
+  levelUpPanel: {fileID: 1371787138}
+  runStats: {fileID: 116572890}
+  threatRadius: 6
+  pickupRadius: 8
+  strafe: 0.6
+  logInterval: 60
 --- !u!1 &119700777
 GameObject:
   m_ObjectHideFlags: 0
@@ -15219,6 +15240,7 @@ GameObject:
   - component: {fileID: 1870542601}
   - component: {fileID: 1870542600}
   - component: {fileID: 1870542602}
+  - component: {fileID: 1870542603}
   m_Layer: 0
   m_Name: Pickups
   m_TagString: Untagged
@@ -15267,6 +15289,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.DNADropper
   dnaPrefab: {fileID: 7725896538718137192, guid: 3e8205ba8dbabb34ea7c521c7d5a6927, type: 3}
+--- !u!114 &1870542603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870542599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dd387c6571d03954fa0b47ddd7aa5a2e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.MeatDropper
+  meatPrefab: {fileID: 6580464020442526701, guid: 14f9787e15be4b1439621b73ffb98747, type: 3}
+  dropChance: 0.01
+  bigDinoSize: 1.5
 --- !u!1 &1875876843
 GameObject:
   m_ObjectHideFlags: 0

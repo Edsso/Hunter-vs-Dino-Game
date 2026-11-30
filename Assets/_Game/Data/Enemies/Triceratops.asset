@@ -25,5 +25,5 @@ MonoBehaviour:
   speciesId: Triceratops
   dnaChance: 0.3
   dnaAmount: 2
-  tameDnaReward: 3
+  tameDnaReward: 2
   mass: 12

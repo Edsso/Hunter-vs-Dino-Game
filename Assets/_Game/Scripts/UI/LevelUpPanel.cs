@@ -24,6 +24,8 @@ namespace HunterVsDino.UI
 
         private Player player;
         private List<UpgradeChoice> choices = new();
+        /// <summary>Cards currently on screen (empty when closed).</summary>
+        public IReadOnlyList<UpgradeChoice> CurrentChoices => root.activeSelf ? choices : System.Array.Empty<UpgradeChoice>();
         private float acceptInputAt;
 
         private void Awake()
@@ -116,7 +118,8 @@ namespace HunterVsDino.UI
             else if (kb.digit3Key.wasPressedThisFrame || kb.numpad3Key.wasPressedThisFrame) PickIndex(2);
         }
 
-        private void PickIndex(int index)
+        /// <summary>Pick a card by position (hotkeys 1-3, debug autopilot).</summary>
+        public void PickIndex(int index)
         {
             if (index < choices.Count) Pick(choices[index]);
         }
