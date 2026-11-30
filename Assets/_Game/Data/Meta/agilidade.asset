@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eebacfc52f8581f4e8751b34f4a5f463, type: 3}
+  m_Name: agilidade
+  m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Progression.MetaUpgradeData
+  id: agilidade
+  displayName: "Pernas de Ca\xE7ador"
+  description: +{0} de velocidade
+  accentColor: {r: 0.7882353, g: 0.6509804, b: 0.41960785, a: 1}
+  stat: 2
+  valuePerTier: 0.04
+  percent: 1
+  maxTier: 5
+  baseCost: 25
+  costStep: 25

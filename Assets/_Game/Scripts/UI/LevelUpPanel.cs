@@ -26,6 +26,11 @@ namespace HunterVsDino.UI
         [Tooltip("Full-screen flash in the XP accent color.")]
         [SerializeField] private UnityEngine.UI.Image flash;
 
+        [Header("Reroll (DNA shop)")]
+        [SerializeField] private MetaProgression meta;
+        [SerializeField] private UnityEngine.UI.Button rerollButton;
+        [SerializeField] private TMPro.TMP_Text rerollLabel;
+
         private Player player;
         private List<UpgradeChoice> choices = new();
         /// <summary>Cards currently on screen (empty when closed).</summary>
@@ -35,6 +40,41 @@ namespace HunterVsDino.UI
         private void Awake()
         {
             root.SetActive(false);
+            if (rerollButton != null) rerollButton.onClick.AddListener(Reroll);
+        }
+
+        /// <summary>Swap the 3 cards for new ones (uses one of the run's rerolls).</summary>
+        public void Reroll()
+        {
+            if (!root.activeSelf || Time.unscaledTime < acceptInputAt || meta == null || !meta.UseReroll()) return;
+            HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.UiSelect);
+            ShowChoices(player.GetComponent<PlayerUpgrades>().RollChoices(pool, cards.Length));
+            foreach (var c in cards)
+            {
+                if (!c.gameObject.activeSelf) continue;
+                var tr = c.transform;
+                StartCoroutine(Ease.Tween(0.2f, t => tr.localScale = Vector3.one * t, Ease.OutBack));
+            }
+            SetCardsInteractable(true);
+        }
+
+        private void ShowChoices(List<UpgradeChoice> list)
+        {
+            choices = list;
+            for (int i = 0; i < cards.Length; i++)
+            {
+                if (i < choices.Count) cards[i].Show(choices[i], i, Pick);
+                else cards[i].Hide();
+            }
+            RefreshReroll();
+        }
+
+        private void RefreshReroll()
+        {
+            if (rerollButton == null) return;
+            int left = meta != null ? meta.RerollsLeft : 0;
+            rerollButton.gameObject.SetActive(left > 0);
+            if (rerollLabel != null) rerollLabel.text = $"Trocar cartas ({left})  ·  R / Y";
         }
 
         private void OnEnable() => gameManager.StateChanged += OnStateChanged;
@@ -92,11 +132,7 @@ namespace HunterVsDino.UI
                 return;
             }
 
-            for (int i = 0; i < cards.Length; i++)
-            {
-                if (i < choices.Count) cards[i].Show(choices[i], i, Pick);
-                else cards[i].Hide();
-            }
+            ShowChoices(choices);
 
             titleLabel.text = $"NÍVEL {player.Experience.Level - player.Experience.PendingLevelUps + 1}!";
             root.SetActive(true);
@@ -144,6 +180,8 @@ namespace HunterVsDino.UI
             if (!cards[0].Button.interactable) SetCardsInteractable(true);
 
             var kb = Keyboard.current;
+            var pad = Gamepad.current;
+            if ((kb != null && kb.rKey.wasPressedThisFrame) || (pad != null && pad.buttonNorth.wasPressedThisFrame)) { Reroll(); return; }
             if (kb == null) return;
             if (kb.digit1Key.wasPressedThisFrame || kb.numpad1Key.wasPressedThisFrame) PickIndex(0);
             else if (kb.digit2Key.wasPressedThisFrame || kb.numpad2Key.wasPressedThisFrame) PickIndex(1);

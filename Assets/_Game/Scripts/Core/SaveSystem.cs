@@ -25,6 +25,8 @@ namespace HunterVsDino.Core
         public List<SpeciesCount> dnaBySpecies = new();
         public List<SpeciesCount> killsBySpecies = new();
         public List<SpeciesCount> tamesBySpecies = new();
+        /// <summary>Tier bought of each DNA-shop upgrade (id = MetaUpgradeData.id).</summary>
+        public List<SpeciesCount> metaUpgrades = new();
 
         public static int Get(List<SpeciesCount> list, string id)
         {

@@ -192,10 +192,67 @@ namespace HunterVsDino.EditorTools
             mso.FindProperty("options").objectReferenceValue = options;
             mso.FindProperty("quit").objectReferenceValue = quit;
             mso.FindProperty("optionsPanel").objectReferenceValue = opt.GetComponent<UI.OptionsPanel>();
+            mso.FindProperty("shopPanel").objectReferenceValue = BuildShop(canvas, mm);
             mso.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.SaveScene(scene, MenuScenePath);
             return "menu scene: " + MenuScenePath;
+        }
+
+        private const string MetaShopPath = "Assets/_Game/Data/Meta/MetaShop.asset";
+
+        private static GameObject BuildShop(RectTransform canvas, UI.MainMenu menu)
+        {
+            var shopAsset = AssetDatabase.LoadAssetAtPath<Progression.MetaShop>(MetaShopPath);
+            var host = Panel("ShopPanel", canvas, Palette.Shadow.WithAlpha(0.9f), raycast: true); Stretch(host);
+            Text("Title", host, "LOJA DE DNA", 80, Palette.DNA, new Vector2(0, 415), new Vector2(1400, 110), bold: true);
+            Text("Subtitle", host, "Melhorias permanentes para todas as próximas expedições", 28, Palette.Text.WithAlpha(0.75f), new Vector2(0, 360), new Vector2(1400, 44));
+            var dna = Text("DNA", host, "DNA 0", 44, Palette.DNA, new Vector2(0, 300), new Vector2(600, 60), bold: true);
+
+            int count = shopAsset != null ? shopAsset.upgrades.Count : 7;
+            var cards = new UI.ShopCard[count];
+            const int perRow = 4;
+            Vector2 size = new(400, 250);
+            for (int i = 0; i < count; i++)
+            {
+                int row = i / perRow, col = i % perRow;
+                int inRow = Mathf.Min(perRow, count - row * perRow);
+                float x = (col - (inRow - 1) * 0.5f) * (size.x + 30);
+                float y = 115 - row * (size.y + 30);
+                var card = Panel("Card" + (i + 1), host, Palette.Ground, raycast: false);
+                Center(card, new Vector2(x, y), size);
+                card.gameObject.AddComponent<Outline>().effectColor = Palette.CharacterSecondary.WithAlpha(0.5f);
+                var accent = Panel("Accent", card, Color.white, raycast: false);
+                accent.anchorMin = new Vector2(0, 1); accent.anchorMax = new Vector2(1, 1); accent.pivot = new Vector2(0.5f, 1);
+                accent.sizeDelta = new Vector2(0, 10); accent.anchoredPosition = Vector2.zero;
+                var title = Text("Title", card, "Upgrade", 32, Palette.Text, new Vector2(0, 85), new Vector2(370, 44), bold: true);
+                var tiers = Text("Tiers", card, "• • •", 64, Palette.Text, new Vector2(0, 42), new Vector2(370, 50));
+                var desc = Text("Description", card, "", 24, Palette.Text.WithAlpha(0.85f), new Vector2(0, -15), new Vector2(370, 70));
+                var buy = MakeButton("Buy", card, "0 DNA", new Vector2(0, -88), new Vector2(240, 56));
+                var sc = card.gameObject.AddComponent<UI.ShopCard>();
+                var so = new SerializedObject(sc);
+                so.FindProperty("accent").objectReferenceValue = accent.GetComponent<Image>();
+                so.FindProperty("title").objectReferenceValue = title;
+                so.FindProperty("description").objectReferenceValue = desc;
+                so.FindProperty("tiers").objectReferenceValue = tiers;
+                so.FindProperty("buyButton").objectReferenceValue = buy;
+                so.FindProperty("buyLabel").objectReferenceValue = buy.GetComponentInChildren<TMPro.TMP_Text>();
+                so.ApplyModifiedPropertiesWithoutUndo();
+                cards[i] = sc;
+            }
+            var back = MakeButton("Back", host, "Voltar", new Vector2(0, -405), new Vector2(320, 68));
+
+            var panel = host.gameObject.AddComponent<UI.ShopPanel>();
+            var pso = new SerializedObject(panel);
+            pso.FindProperty("shop").objectReferenceValue = shopAsset;
+            pso.FindProperty("mainMenu").objectReferenceValue = menu;
+            pso.FindProperty("dnaLabel").objectReferenceValue = dna;
+            var arr = pso.FindProperty("cards"); arr.arraySize = cards.Length;
+            for (int i = 0; i < cards.Length; i++) arr.GetArrayElementAtIndex(i).objectReferenceValue = cards[i];
+            pso.FindProperty("back").objectReferenceValue = back;
+            pso.ApplyModifiedPropertiesWithoutUndo();
+            host.gameObject.SetActive(false);
+            return host.gameObject;
         }
 
         // ------------------------------------------------------------------ game scene: pause + result buttons
@@ -245,6 +302,22 @@ namespace HunterVsDino.EditorTools
             var gso = new SerializedObject(gop);
             gso.FindProperty("menuButton").objectReferenceValue = menuBtn;
             gso.ApplyModifiedPropertiesWithoutUndo();
+
+            // DNA shop effects in the run + the level-up "reroll" button.
+            var meta = run.GetComponent<Progression.MetaProgression>();
+            if (meta == null) meta = run.AddComponent<Progression.MetaProgression>();
+            var meso = new SerializedObject(meta);
+            meso.FindProperty("shop").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Progression.MetaShop>(MetaShopPath);
+            meso.ApplyModifiedPropertiesWithoutUndo();
+
+            var luRoot = ui.Find("LevelUpPanel/Root");
+            var oldR = luRoot.Find("Reroll"); if (oldR) Object.DestroyImmediate(oldR.gameObject);
+            var reroll = MakeButton("Reroll", luRoot, "Trocar cartas", new Vector2(0, -290), new Vector2(460, 64));
+            var lso = new SerializedObject(ui.Find("LevelUpPanel").GetComponent<UI.LevelUpPanel>());
+            lso.FindProperty("meta").objectReferenceValue = meta;
+            lso.FindProperty("rerollButton").objectReferenceValue = reroll;
+            lso.FindProperty("rerollLabel").objectReferenceValue = reroll.GetComponentInChildren<TMPro.TMP_Text>();
+            lso.ApplyModifiedPropertiesWithoutUndo();
 
             // The AudioManager in this scene becomes an instance of the shared prefab (already connected above).
             EditorSceneManager.MarkSceneDirty(scene);

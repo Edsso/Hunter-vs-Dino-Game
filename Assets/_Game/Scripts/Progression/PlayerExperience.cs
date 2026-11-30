@@ -25,10 +25,17 @@ namespace HunterVsDino.Progression
         /// <summary>New level reached.</summary>
         public event Action<int> LeveledUp;
 
+        /// <summary>XP gain multiplier (DNA shop "Aprendiz"). Fractions carry over between gems.</summary>
+        public float XPMultiplier { get; set; } = 1f;
+        private float xpCarry;
+
         public void AddXP(int amount)
         {
             if (amount <= 0) return;
-            CurrentXP += amount;
+            float scaled = amount * XPMultiplier + xpCarry;
+            int whole = Mathf.FloorToInt(scaled);
+            xpCarry = scaled - whole;
+            CurrentXP += whole;
 
             while (CurrentXP >= XPToNextLevel)
             {

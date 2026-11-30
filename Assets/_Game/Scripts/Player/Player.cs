@@ -48,8 +48,25 @@ namespace HunterVsDino.Players
 
         private void OnDisable() => PlayerRegistry.Unregister(this);
 
+        /// <summary>Extra lives for this run (DNA shop "Segunda Chance").</summary>
+        public int RevivesLeft { get; set; }
+
+        [Header("Revive")]
+        [SerializeField, Range(0.1f, 1f)] private float reviveHealth = 0.5f;
+        [SerializeField] private float reviveBlastRadius = 5f;
+        [SerializeField] private float reviveBlastDamage = 60f;
+        [SerializeField] private float reviveGrace = 2f;
+
+        private readonly System.Collections.Generic.List<HunterVsDino.Enemies.EnemyController> blastBuffer = new();
+
         private void OnDied()
         {
+            if (RevivesLeft > 0)
+            {
+                Revive();
+                return;
+            }
+
             PlayerRegistry.Unregister(this);
 
             // Stop controlling the body.
@@ -63,6 +80,34 @@ namespace HunterVsDino.Players
             if (visual != null) visual.color = deadColor;
 
             Died?.Invoke(this);
+        }
+
+        /// <summary>Second chance: back on your feet, a shockwave clears room, a short grace period.</summary>
+        private void Revive()
+        {
+            RevivesLeft--;
+            Health.Revive(reviveHealth);
+            Vector2 pos = transform.position;
+            HunterVsDino.Combat.CombatQuery.DamageCircle(pos, reviveBlastRadius, reviveBlastDamage, blastBuffer);
+            HunterVsDino.FX.ParticleFX.Shockwave(pos, reviveBlastRadius * 0.6f, HunterVsDino.Core.Palette.Ally);
+            HunterVsDino.FX.FloatingTextSystem.Show(pos + Vector2.up, "SEGUNDA CHANCE!", HunterVsDino.Core.Palette.Ally, 1.6f);
+            HunterVsDino.Core.Feel.Shake(0.7f);
+            HunterVsDino.Audio.AudioManager.Play(HunterVsDino.Audio.SfxId.Evolution);
+            StartCoroutine(Grace());
+        }
+
+        private System.Collections.IEnumerator Grace()
+        {
+            Health.Invulnerable = true;
+            float end = Time.time + reviveGrace;
+            while (Time.time < end)
+            {
+                // Blink so the player sees the grace period.
+                if (visual != null) visual.enabled = Mathf.FloorToInt(Time.time * 12f) % 2 == 0;
+                yield return null;
+            }
+            if (visual != null) visual.enabled = true;
+            Health.Invulnerable = false;
         }
     }
 }

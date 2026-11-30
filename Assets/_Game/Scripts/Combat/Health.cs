@@ -37,6 +37,17 @@ namespace HunterVsDino.Combat
             Changed?.Invoke(this);
         }
 
+        /// <summary>Back from death with a fraction of max health (DNA shop "Segunda Chance").</summary>
+        public void Revive(float fraction)
+        {
+            IsDead = false;
+            Current = Mathf.Max(1f, maxHealth * Mathf.Clamp01(fraction));
+            Changed?.Invoke(this);
+        }
+
+        /// <summary>While true, damage is ignored (short grace after a revive).</summary>
+        public bool Invulnerable { get; set; }
+
         public void SetMax(float newMax, bool healByDifference = true)
         {
             float diff = newMax - maxHealth;
@@ -48,7 +59,7 @@ namespace HunterVsDino.Combat
 
         public void TakeDamage(float amount)
         {
-            if (IsDead || amount <= 0f) return;
+            if (IsDead || Invulnerable || amount <= 0f) return;
 
             float taken = Mathf.Min(amount, Current);
             Current -= taken;
