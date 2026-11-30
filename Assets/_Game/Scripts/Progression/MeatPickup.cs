@@ -13,6 +13,7 @@ namespace HunterVsDino.Progression
         {
             if (collector.Owner == null) return;
             collector.Owner.Health.Heal(heal);
+            HunterVsDino.FX.ParticleFX.Sparkle(collector.transform.position, HunterVsDino.Core.Palette.Ally, 8);
             HunterVsDino.FX.FloatingTextSystem.Show(collector.transform.position + Vector3.up * 0.8f,
                 $"+{heal:0}", HunterVsDino.Core.Palette.Ally, 1.2f);
             if (collector.Owner.Motor.Animator != null) collector.Owner.Motor.Animator.Pop(0.2f);

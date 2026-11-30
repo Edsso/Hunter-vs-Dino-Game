@@ -103,6 +103,7 @@ namespace HunterVsDino.UI
             acceptInputAt = Time.unscaledTime + inputDelay;
             SetCardsInteractable(false);
             StartCoroutine(PlayMoment());
+            HunterVsDino.FX.ParticleFX.Confetti((Vector2)player.transform.position + Vector2.down * 0.5f);
         }
 
         /// <summary>Flash → banner pops in (OutBack) → cards pop in one after another. All unscaled.</summary>

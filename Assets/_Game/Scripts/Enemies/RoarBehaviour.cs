@@ -60,6 +60,7 @@ namespace HunterVsDino.Enemies
 
             Roar();
             HunterVsDino.Core.Feel.Shake(0.6f);
+            HunterVsDino.FX.ParticleFX.Shockwave(transform.position, 3f, HunterVsDino.Core.Palette.Threat);
             if (visual != null) visual.localScale = Vector3.one;
             roaring = false;
             nextRoar = Time.time + interval;

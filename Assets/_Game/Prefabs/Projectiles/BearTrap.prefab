@@ -139,5 +139,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: HunterVsDino::HunterVsDino.Combat.BearTrap
   spriteRenderer: {fileID: 4092981086919780884}
   checkInterval: 0.1
-  armedColor: {r: 0.55, g: 0.55, b: 0.6, a: 1}
-  snapColor: {r: 1, g: 0.3, b: 0.2, a: 1}
+  armedColor: {r: 1, g: 1, b: 1, a: 1}
+  snapColor: {r: 1, g: 0.55, b: 0.5, a: 1}

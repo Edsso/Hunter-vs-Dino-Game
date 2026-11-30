@@ -39,6 +39,7 @@ namespace HunterVsDino.Combat
             float step = count > 1 ? spread / (count - 1) : 0f;
             float start = -spread * 0.5f;
             ShotStats shot = CurrentShot;
+            HunterVsDino.FX.ParticleFX.Muzzle(origin, direction);
 
             for (int i = 0; i < count; i++)
             {
